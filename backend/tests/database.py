@@ -40,8 +40,12 @@ def create_if_missing(url: str) -> None:
         engine.dispose()
 
 
-def migrate(url: str) -> None:
+def alembic_config(url: str) -> Config:
     require_test_database(url)
     config = Config(ALEMBIC_INI)
     config.attributes["database_url"] = url
-    command.upgrade(config, "head")
+    return config
+
+
+def migrate(url: str) -> None:
+    command.upgrade(alembic_config(url), "head")

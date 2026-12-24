@@ -104,6 +104,9 @@ The app's page should say "The server and database are running."
 **To stop:** press Ctrl+C in the backend and frontend terminals, then run
 `docker compose stop`. Your data is kept. `docker compose down -v` deletes it.
 
+After pulling new changes, install the requirements again (see first-time setup)
+and run `alembic upgrade head` as above.
+
 ## Tests and checks
 
 Backend tests, from `backend/`. Start the database first: the tests use a

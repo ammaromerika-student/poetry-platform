@@ -137,7 +137,8 @@ button {
 }
 
 /* 16px or more, so phones do not zoom in on focus. */
-.form input {
+.form input,
+.search input {
   width: 100%;
   min-height: 44px;
   padding: 0 0.75rem;
@@ -161,6 +162,72 @@ button {
 .details dd {
   margin: 0 0 1rem;
   overflow-wrap: anywhere;
+}
+
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.search input {
+  flex: 1 1 12rem;
+  width: auto;
+  min-width: 0;
+}
+
+.poem {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.poem h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.poem a,
+.pagination a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.poem p {
+  margin: 0;
+}
+
+.poem-author,
+.poem-counts {
+  color: var(--muted);
+}
+
+/* Keeps line breaks and indentation, and wraps long lines. */
+.poem p.poem-body {
+  margin: 0.75rem 0;
+  white-space: pre-wrap;
+}
+
+.poem-single {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.pagination {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pagination > :last-child {
+  justify-self: end;
 }
 
 @media (min-width: 640px) {

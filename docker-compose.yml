@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      # Local development only. Must match DATABASE_URL in backend/.env.
+      POSTGRES_USER: poetry
+      POSTGRES_PASSWORD: poetry
+      POSTGRES_DB: poetry
+    ports:
+      # Reachable from this computer only. 5433 avoids a clash with a local PostgreSQL.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "poetry", "-d", "poetry"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  db_data:

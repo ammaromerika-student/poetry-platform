@@ -82,7 +82,8 @@ cd backend
 ```
 
 The sample users are `amal`, `badr` and `celine` (`amal@example.com` and so on).
-They all use the password `poetry-sample-1`, which will work once log in is built.
+They all use the password `poetry-sample-1`. Log in with one in the app, or
+register your own account there. Your account page is at `/account`.
 The seed script does nothing if the database already has users. The password is
 public, so never load this data into a live app.
 
@@ -104,8 +105,10 @@ The app's page should say "The server and database are running."
 **To stop:** press Ctrl+C in the backend and frontend terminals, then run
 `docker compose stop`. Your data is kept. `docker compose down -v` deletes it.
 
-After pulling new changes, install the requirements again (see first-time setup)
-and run `alembic upgrade head` as above.
+After pulling new changes, install the backend requirements and frontend
+packages again (see first-time setup)
+and run `alembic upgrade head` as above. Also copy any new settings from
+`backend/.env.example` into your `backend/.env`.
 
 ## Tests and checks
 
@@ -135,6 +138,8 @@ npm run build
 | --- | --- | --- |
 | `backend/.env` | `DATABASE_URL` | PostgreSQL connection |
 | `backend/.env` | `TEST_DATABASE_URL` | Database for the tests; its name must end in `_test` |
+| `backend/.env` | `JWT_SECRET` | Required. Signs log in tokens; at least 32 characters |
+| `backend/.env` | `JWT_EXPIRE_MINUTES` | How long a log in lasts; 60 if not set |
 | `backend/.env` | `CORS_ORIGINS` | Frontend addresses allowed to call the API, separated by commas |
 | `frontend/.env` | `VITE_API_URL` | Address of the backend |
 
@@ -152,6 +157,8 @@ one.
   `127.0.0.1:5173`, because the API only accepts the address in `CORS_ORIGINS`.
 - **`database_url` "Field required":** `backend/.env` is missing. Copy it from
   `backend/.env.example`.
+- **`jwt_secret` "Field required":** add `JWT_SECRET` from
+  `backend/.env.example` to your `backend/.env`.
 - **A port is already in use:** the app needs 5173, 8000 and 5433. Stop whatever
   is using the port. The database uses 5433 so that it does not clash with a
   PostgreSQL already installed on 5432.

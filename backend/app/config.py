@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -10,6 +11,8 @@ class Settings(BaseSettings):
 
     database_url: str
     test_database_url: str | None = None
+    jwt_secret: str = Field(min_length=32)
+    jwt_expire_minutes: int = Field(default=60, gt=0)
     cors_origins: str = "http://localhost:5173"
 
     @property

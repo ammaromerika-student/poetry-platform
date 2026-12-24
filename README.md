@@ -62,19 +62,29 @@ The example settings work as they are for local development.
 docker compose up -d --wait
 ```
 
-**2. Backend**, in a second terminal:
+**2. Backend**, in a second terminal. It creates or updates the tables, adds
+sample data, then starts the API:
 
 ```powershell
 # Windows
 cd backend
+.venv\Scripts\python.exe -m alembic upgrade head
+.venv\Scripts\python.exe -m app.seed
 .venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
 ```bash
 # macOS and Linux
 cd backend
+.venv/bin/python -m alembic upgrade head
+.venv/bin/python -m app.seed
 .venv/bin/python -m uvicorn app.main:app --reload
 ```
+
+The sample users are `amal`, `badr` and `celine` (`amal@example.com` and so on).
+They all use the password `poetry-sample-1`, which will work once log in is built.
+The seed script does nothing if the database already has users. The password is
+public, so never load this data into a live app.
 
 **3. Frontend**, in a third terminal:
 

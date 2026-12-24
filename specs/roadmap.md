@@ -58,7 +58,7 @@ backend, React app and PostgreSQL run locally; and the health endpoint answers.
 - [x] 2.2 Users and poems
 - [x] 2.3 Reactions and follows
 - [x] 2.4 Collections and collection poems
-- [ ] 2.5 Seed script with sample users, poems and collections
+- [x] 2.5 Seed script with sample users, poems and collections
 - [ ] 2.6 Tests for constraints: duplicates, self-follows and cascading deletes
 
 **Done when** all tables are created by migrations, with seed data and tests.

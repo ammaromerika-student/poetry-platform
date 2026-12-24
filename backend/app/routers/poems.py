@@ -6,7 +6,13 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session, joinedload
 
 from app.database import get_db
-from app.dependencies import MAX_INT, Pagination, current_user, optional_user
+from app.dependencies import (
+    MAX_INT,
+    FilterText,
+    Pagination,
+    current_user,
+    optional_user,
+)
 from app.models import Poem, Reaction, User
 from app.schemas import (
     Page,
@@ -18,9 +24,6 @@ from app.schemas import (
 )
 
 router = APIRouter(prefix="/poems", tags=["poems"])
-
-# Text to filter by. PostgreSQL cannot hold null characters, so they are refused.
-FilterText = Annotated[str | None, Query(max_length=100, pattern=r"^[^\x00]*$")]
 
 PoemId = Annotated[int, Path(le=MAX_INT)]
 

@@ -40,6 +40,9 @@ def optional_user(
     return current_user(credentials, db)
 
 
+# Text to filter a list by. PostgreSQL cannot hold null characters, so they are refused.
+FilterText = Annotated[str | None, Query(max_length=100, pattern=r"^[^\x00]*$")]
+
 # The largest id or offset the database's integer type holds.
 MAX_INT = 2**31 - 1
 

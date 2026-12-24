@@ -38,6 +38,32 @@ class PoemUpdate(BaseModel):
     body: PoemBody = None
 
 
+CollectionName = Annotated[
+    str,
+    StringConstraints(
+        strip_whitespace=True, min_length=1, max_length=100, pattern=r"^[^\x00]*$"
+    ),
+]
+# Blank means there is no description.
+CollectionDescription = Annotated[
+    str | None,
+    Field(max_length=500, pattern=r"^[^\x00]*$"),
+    AfterValidator(lambda text: text if text and text.strip() else None),
+]
+
+
+class CollectionCreate(BaseModel):
+    name: CollectionName
+    description: CollectionDescription = None
+
+
+class CollectionUpdate(BaseModel):
+    """Only the fields sent are changed. Only the description can be set to null."""
+
+    name: CollectionName = None
+    description: CollectionDescription = None
+
+
 class RegisterRequest(BaseModel):
     username: str = Field(pattern=r"^[A-Za-z0-9_]{3,30}$")
     email: Email
@@ -112,3 +138,12 @@ class PoemResponse(BaseModel):
     like_count: int
     dislike_count: int
     my_reaction: ReactionName | None
+
+
+class CollectionResponse(BaseModel):
+    id: int
+    name: str
+    description: str | None
+    owner: PublicUser
+    created_at: datetime
+    poem_count: int

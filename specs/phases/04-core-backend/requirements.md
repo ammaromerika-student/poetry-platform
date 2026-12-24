@@ -50,12 +50,15 @@ the reaction or switches it. Authors may react to their own poems.
 | --- | --- | --- | --- |
 | `GET /api/collections` | No | `200` with a page of collections, newest first; `owner` filters by username | `422` |
 | `GET /api/collections/{id}` | No | `200` with the collection | `404` |
-| `GET /api/collections/{id}/poems` | Optional | `200` with a page of its poems, in the order added | `404` |
+| `GET /api/collections/{id}/poems` | Optional | `200` with a page of its poems, in the order added | `401`, `404`, `422` |
 | `POST /api/collections` | Yes | `201` with the collection | `401`, `422` |
 | `PATCH /api/collections/{id}` | Owner | `200` with the collection | `401`, `403`, `404`, `422` |
 | `DELETE /api/collections/{id}` | Owner | `204`; its poems are kept | `401`, `403`, `404` |
 | `PUT /api/collections/{id}/poems/{poem_id}` | Owner | `200` with the collection | `401`, `403`, `404` |
 | `DELETE /api/collections/{id}/poems/{poem_id}` | Owner | `204` | `401`, `403`, `404` |
+
+Any list also returns `422` for a `limit` or `offset` out of range, and any
+address returns `422` for an id too large for the database.
 
 ## Responses
 

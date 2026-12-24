@@ -75,14 +75,15 @@ def poem_page(
     viewer: User | None,
     pagination: Pagination,
     filters: list[ColumnElement[bool]],
+    order_by: tuple[ColumnElement, ...] = (Poem.created_at.desc(), Poem.id.desc()),
 ) -> Page[PoemResponse]:
-    """A page of the poems matching every filter, newest first."""
+    """A page of the poems matching every filter, newest first unless told otherwise."""
     total = db.scalar(select(func.count()).select_from(Poem).where(*filters))
     rows = db.execute(
         select_poems(viewer)
         .where(*filters)
-        # The id settles the order of poems created at the same moment.
-        .order_by(Poem.created_at.desc(), Poem.id.desc())
+        # Each order ends with an id, which settles ties in the time.
+        .order_by(*order_by)
         .limit(pagination.limit)
         .offset(pagination.offset)
     )

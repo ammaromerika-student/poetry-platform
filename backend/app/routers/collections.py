@@ -1,17 +1,26 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Path, status
-from sqlalchemy import Select, func, select
+from sqlalchemy import Select, delete, func, select
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session, joinedload
 
 from app.database import get_db
-from app.dependencies import MAX_INT, FilterText, Pagination, current_user
-from app.models import Collection, CollectionPoem, User
+from app.dependencies import (
+    MAX_INT,
+    FilterText,
+    Pagination,
+    current_user,
+    optional_user,
+)
+from app.models import Collection, CollectionPoem, Poem, User
+from app.routers.poems import existing_poem, poem_page
 from app.schemas import (
     CollectionCreate,
     CollectionResponse,
     CollectionUpdate,
     Page,
+    PoemResponse,
     PublicUser,
 )
 
@@ -128,4 +137,57 @@ def delete_collection(
 ) -> None:
     # The database removes its links to poems. The poems themselves are kept.
     db.delete(collection)
+    db.commit()
+
+
+@router.get("/{collection_id}/poems")
+def list_collection_poems(
+    collection_id: CollectionId,
+    db: Annotated[Session, Depends(get_db)],
+    viewer: Annotated[User | None, Depends(optional_user)],
+    pagination: Annotated[Pagination, Depends()],
+) -> Page[PoemResponse]:
+    """The collection's poems, in the order they were added."""
+    if db.get(Collection, collection_id) is None:
+        raise not_found()
+    return poem_page(
+        db,
+        viewer,
+        pagination,
+        filters=[
+            CollectionPoem.poem_id == Poem.id,
+            CollectionPoem.collection_id == collection_id,
+        ],
+        order_by=(CollectionPoem.created_at, CollectionPoem.poem_id),
+    )
+
+
+@router.put("/{collection_id}/poems/{poem_id}")
+def add_poem(
+    collection: Annotated[Collection, Depends(owned_collection)],
+    poem: Annotated[Poem, Depends(existing_poem)],
+    db: Annotated[Session, Depends(get_db)],
+) -> CollectionResponse:
+    # Adding it again changes nothing, so it keeps its place.
+    db.execute(
+        insert(CollectionPoem)
+        .values(collection_id=collection.id, poem_id=poem.id)
+        .on_conflict_do_nothing()
+    )
+    db.commit()
+    return collection_response(db, collection.id)
+
+
+@router.delete("/{collection_id}/poems/{poem_id}", status_code=status.HTTP_204_NO_CONTENT)
+def remove_poem(
+    collection: Annotated[Collection, Depends(owned_collection)],
+    poem: Annotated[Poem, Depends(existing_poem)],
+    db: Annotated[Session, Depends(get_db)],
+) -> None:
+    db.execute(
+        delete(CollectionPoem).where(
+            CollectionPoem.collection_id == collection.id,
+            CollectionPoem.poem_id == poem.id,
+        )
+    )
     db.commit()

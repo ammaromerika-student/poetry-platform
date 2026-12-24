@@ -138,6 +138,15 @@ button {
   margin: 0;
 }
 
+.details dt {
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0 0 1rem;
+  overflow-wrap: anywhere;
+}
+
 @media (min-width: 640px) {
   .page {
     padding-top: 4rem;

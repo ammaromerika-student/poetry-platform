@@ -13,7 +13,9 @@ export default function Header() {
       <nav aria-label="Account">
         {user && (
           <>
-            <span className="username">{user.username}</span>
+            <Link to="/account" className="username">
+              {user.username}
+            </Link>
             <button type="button" onClick={logOut}>
               Log out
             </button>

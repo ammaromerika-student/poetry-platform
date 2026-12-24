@@ -93,7 +93,7 @@ Every page handles loading, empty and error states, and is checked at phone widt
 
 - [x] 5.1 App shell: routing, navigation, base styles
 - [x] 5.2 Browse and read poems
-- [ ] 5.3 Create, edit and delete poems
+- [x] 5.3 Create, edit and delete poems
 - [ ] 5.4 Like and dislike
 - [ ] 5.5 Profiles, follow button and following feed
 - [ ] 5.6 Collections: list, detail, create, edit, delete

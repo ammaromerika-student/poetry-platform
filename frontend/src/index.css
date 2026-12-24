@@ -138,6 +138,7 @@ button {
 
 /* 16px or more, so phones do not zoom in on focus. */
 .form input,
+.form textarea,
 .search input {
   width: 100%;
   min-height: 44px;
@@ -145,6 +146,33 @@ button {
   font: inherit;
   border: 1px solid var(--border);
   border-radius: 6px;
+}
+
+.form textarea {
+  padding: 0.5rem 0.75rem;
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.form .actions {
+  margin-top: 0;
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+button.danger {
+  background: var(--error);
 }
 
 .form small {

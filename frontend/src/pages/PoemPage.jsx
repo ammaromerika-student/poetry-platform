@@ -1,12 +1,16 @@
 import { useCallback } from 'react'
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
+import OwnerActions from '../components/OwnerActions'
 import PoemCard from '../components/PoemCard'
+import PoemNotFound from '../components/PoemNotFound'
 import { ErrorMessage, Loading } from '../components/States'
 import { getPoem } from '../services/api'
 import { useApi } from '../services/useApi'
+import { useAuthStore } from '../stores/authStore'
 
 export default function PoemPage() {
   const { id } = useParams()
+  const user = useAuthStore((state) => state.user)
   const load = useCallback((token) => getPoem(id, token), [id])
   const { data: poem, error, loading, reload } = useApi(load)
 
@@ -16,16 +20,10 @@ export default function PoemPage() {
   return (
     <main className="page">
       {loading && <Loading />}
-      {missing && (
-        <>
-          <h1>Poem not found</h1>
-          <p>
-            It may have been deleted. <Link to="/">See all poems</Link>.
-          </p>
-        </>
-      )}
+      {missing && <PoemNotFound />}
       {error && !missing && <ErrorMessage message={error.message} onRetry={reload} />}
       {poem && <PoemCard poem={poem} single />}
+      {poem && poem.author.username === user?.username && <OwnerActions poem={poem} />}
     </main>
   )
 }

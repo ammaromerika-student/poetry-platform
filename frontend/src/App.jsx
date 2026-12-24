@@ -4,8 +4,10 @@ import Header from './components/Header'
 import ProtectedRoute from './components/ProtectedRoute'
 import AccountPage from './pages/AccountPage'
 import ComingSoonPage from './pages/ComingSoonPage'
+import EditPoemPage from './pages/EditPoemPage'
 import HomePage from './pages/HomePage'
 import LoginPage from './pages/LoginPage'
+import NewPoemPage from './pages/NewPoemPage'
 import NotFoundPage from './pages/NotFoundPage'
 import PoemPage from './pages/PoemPage'
 import RegisterPage from './pages/RegisterPage'
@@ -32,8 +34,8 @@ export default function App() {
         <Route path="/collections/:id" element={<ComingSoonPage title="Collection" />} />
         <Route element={<ProtectedRoute />}>
           <Route path="/account" element={<AccountPage />} />
-          <Route path="/poems/new" element={<ComingSoonPage title="Write a poem" />} />
-          <Route path="/poems/:id/edit" element={<ComingSoonPage title="Edit poem" />} />
+          <Route path="/poems/new" element={<NewPoemPage />} />
+          <Route path="/poems/:id/edit" element={<EditPoemPage />} />
           <Route path="/collections/new" element={<ComingSoonPage title="New collection" />} />
           <Route
             path="/collections/:id/edit"

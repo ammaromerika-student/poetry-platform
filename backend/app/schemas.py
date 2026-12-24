@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Annotated, Generic, Literal, TypeVar
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints
 
 
 # A simple shape check: name@domain.tld, without spaces or null characters.
@@ -11,6 +11,31 @@ Email = Annotated[
     Field(max_length=254, pattern=r"^[^@\s\x00]+@[^@\s\x00]+\.[^@\s\x00]+$"),
     AfterValidator(str.lower),
 ]
+
+
+PoemTitle = Annotated[
+    str,
+    StringConstraints(
+        strip_whitespace=True, min_length=1, max_length=200, pattern=r"^[^\x00]*$"
+    ),
+]
+# Not stripped, so indentation is kept. It needs a character that is not a space.
+PoemBody = Annotated[
+    str, Field(max_length=1000, pattern=r"^[^\x00]*[^\s\x00][^\x00]*$")
+]
+
+
+class PoemCreate(BaseModel):
+    title: PoemTitle
+    body: PoemBody
+
+
+class PoemUpdate(BaseModel):
+    """Only the fields sent are changed. Neither can be set to null."""
+
+    # Pydantic does not check defaults, so None means "not sent" and nothing else.
+    title: PoemTitle = None
+    body: PoemBody = None
 
 
 class RegisterRequest(BaseModel):

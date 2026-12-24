@@ -5,14 +5,16 @@ from sqlalchemy import ColumnElement, Select, func, null, or_, select
 from sqlalchemy.orm import Session, joinedload
 
 from app.database import get_db
-from app.dependencies import MAX_INT, Pagination, optional_user
+from app.dependencies import MAX_INT, Pagination, current_user, optional_user
 from app.models import Poem, Reaction, User
-from app.schemas import Page, PoemResponse, PublicUser
+from app.schemas import Page, PoemCreate, PoemResponse, PoemUpdate, PublicUser
 
 router = APIRouter(prefix="/poems", tags=["poems"])
 
 # Text to filter by. PostgreSQL cannot hold null characters, so they are refused.
 FilterText = Annotated[str | None, Query(max_length=100, pattern=r"^[^\x00]*$")]
+
+PoemId = Annotated[int, Path(le=MAX_INT)]
 
 REACTION_NAMES = {True: "like", False: "dislike", None: None}
 
@@ -76,6 +78,31 @@ def poem_page(
     return Page(items=[to_response(*row) for row in rows], total=total)
 
 
+def not_found() -> HTTPException:
+    return HTTPException(status.HTTP_404_NOT_FOUND, "Poem not found.")
+
+
+def poem_response(db: Session, viewer: User | None, poem_id: int) -> PoemResponse:
+    row = db.execute(select_poems(viewer).where(Poem.id == poem_id)).one_or_none()
+    if row is None:
+        raise not_found()
+    return to_response(*row)
+
+
+def owned_poem(
+    poem_id: PoemId,
+    db: Annotated[Session, Depends(get_db)],
+    user: Annotated[User, Depends(current_user)],
+) -> Poem:
+    """The poem, only for its author. Add it to any route that changes a poem."""
+    poem = db.get(Poem, poem_id)
+    if poem is None:
+        raise not_found()
+    if poem.author_id != user.id:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "This poem is not yours.")
+    return poem
+
+
 @router.get("")
 def list_poems(
     db: Annotated[Session, Depends(get_db)],
@@ -101,11 +128,43 @@ def list_poems(
 
 @router.get("/{poem_id}")
 def read_poem(
-    poem_id: Annotated[int, Path(le=MAX_INT)],
+    poem_id: PoemId,
     db: Annotated[Session, Depends(get_db)],
     viewer: Annotated[User | None, Depends(optional_user)],
 ) -> PoemResponse:
-    row = db.execute(select_poems(viewer).where(Poem.id == poem_id)).one_or_none()
-    if row is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Poem not found.")
-    return to_response(*row)
+    return poem_response(db, viewer, poem_id)
+
+
+@router.post("", status_code=status.HTTP_201_CREATED)
+def create_poem(
+    data: PoemCreate,
+    db: Annotated[Session, Depends(get_db)],
+    user: Annotated[User, Depends(current_user)],
+) -> PoemResponse:
+    poem = Poem(author=user, title=data.title, body=data.body)
+    db.add(poem)
+    db.commit()
+    return poem_response(db, user, poem.id)
+
+
+@router.patch("/{poem_id}")
+def update_poem(
+    data: PoemUpdate,
+    poem: Annotated[Poem, Depends(owned_poem)],
+    db: Annotated[Session, Depends(get_db)],
+    user: Annotated[User, Depends(current_user)],
+) -> PoemResponse:
+    for field, value in data.model_dump(exclude_unset=True).items():
+        setattr(poem, field, value)
+    db.commit()
+    return poem_response(db, user, poem.id)
+
+
+@router.delete("/{poem_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_poem(
+    poem: Annotated[Poem, Depends(owned_poem)],
+    db: Annotated[Session, Depends(get_db)],
+) -> None:
+    # The database removes its reactions and places in collections.
+    db.delete(poem)
+    db.commit()

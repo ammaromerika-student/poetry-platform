@@ -6,6 +6,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+from app.dependencies import current_user
 from app.models import User
 from app.schemas import AccountResponse, LoginRequest, RegisterRequest, TokenResponse
 from app.security import create_access_token, hash_password, verify_password
@@ -46,3 +47,8 @@ def login(data: LoginRequest, db: Annotated[Session, Depends(get_db)]) -> TokenR
     if user is None or not verify_password(data.password, user.password_hash):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Wrong email or password.")
     return TokenResponse(access_token=create_access_token(user.id))
+
+
+@router.get("/me", response_model=AccountResponse)
+def me(user: Annotated[User, Depends(current_user)]) -> User:
+    return user

@@ -67,7 +67,7 @@ backend, React app and PostgreSQL run locally; and the health endpoint answers.
 
 - [x] 3.1 Register, with hashed passwords
 - [x] 3.2 Log in, returning a JWT
-- [ ] 3.3 Protected routes, starting with `GET /api/auth/me`
+- [x] 3.3 Protected routes, starting with `GET /api/auth/me`
 - [ ] 3.4 Minimal register and log in pages, an auth store, and log out
 - [ ] 3.5 Protected page: an account page that sends signed-out visitors to log in
 - [ ] 3.6 Tests, including duplicate accounts and invalid or expired tokens

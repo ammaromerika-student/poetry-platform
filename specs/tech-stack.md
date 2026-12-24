@@ -121,7 +121,7 @@ README.md
 
 Each app has a committed `.env.example`. Real `.env` files are git-ignored.
 
-- `backend/.env`: `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRE_MINUTES`, `CORS_ORIGINS`
+- `backend/.env`: `DATABASE_URL`, `TEST_DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRE_MINUTES`, `CORS_ORIGINS`
 - `frontend/.env`: `VITE_API_URL`
 
 `README.md` holds the full instructions to run everything, and is updated in any

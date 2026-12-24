@@ -96,7 +96,8 @@ The app's page should say "The server and database are running."
 
 ## Tests and checks
 
-Backend tests, from `backend/`:
+Backend tests, from `backend/`. Start the database first: the tests use a
+separate `poetry_test` database, which they create if it is missing.
 
 ```powershell
 # Windows
@@ -120,6 +121,7 @@ npm run build
 | File | Setting | Purpose |
 | --- | --- | --- |
 | `backend/.env` | `DATABASE_URL` | PostgreSQL connection |
+| `backend/.env` | `TEST_DATABASE_URL` | Database for the tests; its name must end in `_test` |
 | `backend/.env` | `CORS_ORIGINS` | Frontend addresses allowed to call the API, separated by commas |
 | `frontend/.env` | `VITE_API_URL` | Address of the backend |
 

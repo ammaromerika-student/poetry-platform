@@ -61,3 +61,6 @@ frontend change.
   development one. They never touch development data.
 - **Seed data is for development only.** Its password is public, so it must never
   be loaded into the live app.
+- **Profiles stay minimal.** A profile is the username plus that user's poems and
+  collections: no bio or display name.
+- **Collections have no `updated_at`.** Only poems track when they were edited.

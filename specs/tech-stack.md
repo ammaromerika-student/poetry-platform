@@ -49,6 +49,7 @@ kept to the minimum needed.
 - **Mobile-first (required)**: base styles target phones; media queries scale up
 - **React Router**: page navigation
 - **Plain CSS**: no UI framework
+- **oxlint**: linting, as set up by the Vite template
 
 The JWT is kept in `localStorage` so a refresh does not sign the user out. This
 is simple but readable by injected scripts, so poems are always rendered as

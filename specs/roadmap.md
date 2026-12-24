@@ -27,7 +27,7 @@ steps, and each step ends in at least one commit.
 - [x] 1.2 Backend: FastAPI app, settings, CORS, `GET /api/health`, `.env.example`
 - [x] 1.3 Database: PostgreSQL in Docker Compose
 - [x] 1.4 Frontend: Vite React app, `services/api.js`, `.env.example`; shows API health
-- [ ] 1.5 `.gitignore`, and README instructions to run everything
+- [x] 1.5 `.gitignore`, and README instructions to run everything
 
 **Done when** mission, tech stack, roadmap and agent rules are committed; the
 backend, React app and PostgreSQL run locally; and the health endpoint answers.

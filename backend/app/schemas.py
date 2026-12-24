@@ -84,6 +84,13 @@ class PublicUser(BaseModel):
     username: str
 
 
+ReactionName = Literal["like", "dislike"]
+
+
+class ReactionRequest(BaseModel):
+    reaction: ReactionName
+
+
 class PoemResponse(BaseModel):
     id: int
     title: str
@@ -93,4 +100,4 @@ class PoemResponse(BaseModel):
     updated_at: datetime
     like_count: int
     dislike_count: int
-    my_reaction: Literal["like", "dislike"] | None
+    my_reaction: ReactionName | None

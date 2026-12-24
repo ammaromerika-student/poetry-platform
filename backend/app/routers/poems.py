@@ -1,13 +1,21 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
-from sqlalchemy import ColumnElement, Select, func, null, or_, select
+from sqlalchemy import ColumnElement, Select, delete, func, null, or_, select
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session, joinedload
 
 from app.database import get_db
 from app.dependencies import MAX_INT, Pagination, current_user, optional_user
 from app.models import Poem, Reaction, User
-from app.schemas import Page, PoemCreate, PoemResponse, PoemUpdate, PublicUser
+from app.schemas import (
+    Page,
+    PoemCreate,
+    PoemResponse,
+    PoemUpdate,
+    PublicUser,
+    ReactionRequest,
+)
 
 router = APIRouter(prefix="/poems", tags=["poems"])
 
@@ -103,6 +111,13 @@ def owned_poem(
     return poem
 
 
+def existing_poem(poem_id: PoemId, db: Annotated[Session, Depends(get_db)]) -> Poem:
+    poem = db.get(Poem, poem_id)
+    if poem is None:
+        raise not_found()
+    return poem
+
+
 @router.get("")
 def list_poems(
     db: Annotated[Session, Depends(get_db)],
@@ -167,4 +182,35 @@ def delete_poem(
 ) -> None:
     # The database removes its reactions and places in collections.
     db.delete(poem)
+    db.commit()
+
+
+@router.put("/{poem_id}/reaction")
+def set_reaction(
+    data: ReactionRequest,
+    user: Annotated[User, Depends(current_user)],
+    poem: Annotated[Poem, Depends(existing_poem)],
+    db: Annotated[Session, Depends(get_db)],
+) -> PoemResponse:
+    is_like = data.reaction == "like"
+    # One statement, so two requests at once cannot both try to insert.
+    db.execute(
+        insert(Reaction)
+        .values(user_id=user.id, poem_id=poem.id, is_like=is_like)
+        .on_conflict_do_update(
+            index_elements=[Reaction.user_id, Reaction.poem_id],
+            set_={"is_like": is_like},
+        )
+    )
+    db.commit()
+    return poem_response(db, user, poem.id)
+
+
+@router.delete("/{poem_id}/reaction", status_code=status.HTTP_204_NO_CONTENT)
+def clear_reaction(
+    user: Annotated[User, Depends(current_user)],
+    poem: Annotated[Poem, Depends(existing_poem)],
+    db: Annotated[Session, Depends(get_db)],
+) -> None:
+    db.execute(delete(Reaction).where(Reaction.user_id == user.id, Reaction.poem_id == poem.id))
     db.commit()

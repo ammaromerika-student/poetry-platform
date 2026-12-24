@@ -1,3 +1,142 @@
 # Poetry Platform
 
 A place to publish, discover and collect poems.
+
+- **Backend:** Python, FastAPI, SQLAlchemy
+- **Frontend:** React, Vite, Zustand
+- **Database:** PostgreSQL, in Docker
+
+The project is built in phases. See [the roadmap](specs/roadmap.md) for progress,
+and [the mission](specs/mission.md) and [tech stack](specs/tech-stack.md) for the
+design.
+
+## Prerequisites
+
+- [Git](https://git-scm.com/)
+- [Python](https://www.python.org/) 3.11 or newer (developed on 3.14)
+- [Node.js](https://nodejs.org/) 22.12 or newer (developed on 24)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/), running
+
+## First-time setup
+
+Get the code:
+
+```
+git clone https://github.com/ammaromerika-student/poetry-platform.git
+cd poetry-platform
+```
+
+Then run the commands for your system from the project folder.
+
+**Windows (PowerShell)**
+
+```powershell
+Copy-Item backend/.env.example backend/.env
+Copy-Item frontend/.env.example frontend/.env
+
+python -m venv backend/.venv
+backend\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+
+npm install --prefix frontend
+```
+
+**macOS and Linux**
+
+```bash
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
+
+python3 -m venv backend/.venv
+backend/.venv/bin/python -m pip install -r backend/requirements.txt
+
+npm install --prefix frontend
+```
+
+The example settings work as they are for local development.
+
+## Run the app
+
+**1. Database**, from the project folder:
+
+```
+docker compose up -d --wait
+```
+
+**2. Backend**, in a second terminal:
+
+```powershell
+# Windows
+cd backend
+.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+```
+
+```bash
+# macOS and Linux
+cd backend
+.venv/bin/python -m uvicorn app.main:app --reload
+```
+
+**3. Frontend**, in a third terminal:
+
+```
+cd frontend
+npm run dev
+```
+
+| What | Address |
+| --- | --- |
+| App | http://localhost:5173 |
+| API documentation | http://127.0.0.1:8000/docs |
+| Health check | http://127.0.0.1:8000/api/health |
+
+The app's page should say "The server and database are running."
+
+**To stop:** press Ctrl+C in the backend and frontend terminals, then run
+`docker compose stop`. Your data is kept. `docker compose down -v` deletes it.
+
+## Tests and checks
+
+Backend tests, from `backend/`:
+
+```powershell
+# Windows
+.venv\Scripts\python.exe -m pytest
+```
+
+```bash
+# macOS and Linux
+.venv/bin/python -m pytest
+```
+
+Frontend checks, from `frontend/`:
+
+```
+npm run lint
+npm run build
+```
+
+## Settings
+
+| File | Setting | Purpose |
+| --- | --- | --- |
+| `backend/.env` | `DATABASE_URL` | PostgreSQL connection |
+| `backend/.env` | `CORS_ORIGINS` | Frontend addresses allowed to call the API, separated by commas |
+| `frontend/.env` | `VITE_API_URL` | Address of the backend |
+
+`.env` files are never committed. Restart the backend or frontend after changing
+one.
+
+## Common problems
+
+- **"failed to connect to the docker API":** Docker Desktop is not running. Start
+  it and wait until the engine is ready.
+- **"The server is running, but its database is not":** run
+  `docker compose up -d --wait`, then select **Try again**.
+- **"Could not reach the server":** the backend is not running, or
+  `VITE_API_URL` is wrong. Open the app at `localhost:5173`, not
+  `127.0.0.1:5173`, because the API only accepts the address in `CORS_ORIGINS`.
+- **`database_url` "Field required":** `backend/.env` is missing. Copy it from
+  `backend/.env.example`.
+- **A port is already in use:** the app needs 5173, 8000 and 5433. Stop whatever
+  is using the port. The database uses 5433 so that it does not clash with a
+  PostgreSQL already installed on 5432.

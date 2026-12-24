@@ -26,7 +26,7 @@ steps, and each step ends in at least one commit.
 - [x] 1.1 Constitution: mission, tech stack, roadmap and agent rules (`CLAUDE.md`)
 - [x] 1.2 Backend: FastAPI app, settings, CORS, `GET /api/health`, `.env.example`
 - [x] 1.3 Database: PostgreSQL in Docker Compose
-- [ ] 1.4 Frontend: Vite React app, `services/api.js`, `.env.example`; shows API health
+- [x] 1.4 Frontend: Vite React app, `services/api.js`, `.env.example`; shows API health
 - [ ] 1.5 `.gitignore`, and README instructions to run everything
 
 **Done when** mission, tech stack, roadmap and agent rules are committed; the

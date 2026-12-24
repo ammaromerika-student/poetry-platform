@@ -1,6 +1,15 @@
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, Index, MetaData, String, Text, func
+from sqlalchemy import (
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Index,
+    MetaData,
+    String,
+    Text,
+    func,
+)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 # Predictable constraint names, so migrations can refer to them.
@@ -35,6 +44,24 @@ class User(Base):
     poems: Mapped[list["Poem"]] = relationship(
         back_populates="author", cascade="all, delete-orphan", passive_deletes=True
     )
+    reactions: Mapped[list["Reaction"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan", passive_deletes=True
+    )
+    # Many-to-many between users, through the follows table.
+    following: Mapped[list["User"]] = relationship(
+        secondary="follows",
+        primaryjoin="User.id == Follow.follower_id",
+        secondaryjoin="User.id == Follow.followed_id",
+        back_populates="followers",
+        passive_deletes=True,
+    )
+    followers: Mapped[list["User"]] = relationship(
+        secondary="follows",
+        primaryjoin="User.id == Follow.followed_id",
+        secondaryjoin="User.id == Follow.follower_id",
+        back_populates="following",
+        passive_deletes=True,
+    )
 
 
 # Unique ignoring case, so "Amal" and "amal" cannot both exist.
@@ -57,3 +84,39 @@ class Poem(Base):
     )
 
     author: Mapped[User] = relationship(back_populates="poems")
+    reactions: Mapped[list["Reaction"]] = relationship(
+        back_populates="poem", cascade="all, delete-orphan", passive_deletes=True
+    )
+
+
+class Reaction(Base):
+    """A like or dislike. The primary key allows one per user and poem."""
+
+    __tablename__ = "reactions"
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    poem_id: Mapped[int] = mapped_column(
+        ForeignKey("poems.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    is_like: Mapped[bool]
+    created_at: Mapped[datetime] = timestamp()
+
+    user: Mapped[User] = relationship(back_populates="reactions")
+    poem: Mapped[Poem] = relationship(back_populates="reactions")
+
+
+class Follow(Base):
+    __tablename__ = "follows"
+    __table_args__ = (
+        CheckConstraint("follower_id <> followed_id", name="no_self_follow"),
+    )
+
+    follower_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    followed_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    created_at: Mapped[datetime] = timestamp()

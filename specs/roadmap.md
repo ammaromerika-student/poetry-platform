@@ -56,7 +56,7 @@ backend, React app and PostgreSQL run locally; and the health endpoint answers.
 
 - [x] 2.1 SQLAlchemy and Alembic setup, with a test database
 - [x] 2.2 Users and poems
-- [ ] 2.3 Reactions and follows
+- [x] 2.3 Reactions and follows
 - [ ] 2.4 Collections and collection poems
 - [ ] 2.5 Seed script with sample users, poems and collections
 - [ ] 2.6 Tests for constraints: duplicates, self-follows and cascading deletes

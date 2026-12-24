@@ -1,11 +1,8 @@
 import pytest
 from sqlalchemy.exc import IntegrityError
 
-from app.models import Poem, User
-
-
-def make_user(username="amal", email="amal@example.com"):
-    return User(username=username, email=email, password_hash="not-a-real-hash")
+from app.models import Poem
+from tests.factories import make_user
 
 
 @pytest.mark.parametrize(

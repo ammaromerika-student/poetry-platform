@@ -82,7 +82,8 @@ cd backend
 ```
 
 The sample users are `amal`, `badr` and `celine` (`amal@example.com` and so on).
-They all use the password `poetry-sample-1`, which you can try at `POST /api/auth/login` in the API documentation.
+They all use the password `poetry-sample-1`. Log in with one in the app, or
+register your own account there. Your account page is at `/account`.
 The seed script does nothing if the database already has users. The password is
 public, so never load this data into a live app.
 

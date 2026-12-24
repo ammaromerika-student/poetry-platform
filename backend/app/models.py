@@ -47,6 +47,9 @@ class User(Base):
     reactions: Mapped[list["Reaction"]] = relationship(
         back_populates="user", cascade="all, delete-orphan", passive_deletes=True
     )
+    collections: Mapped[list["Collection"]] = relationship(
+        back_populates="owner", cascade="all, delete-orphan", passive_deletes=True
+    )
     # Many-to-many between users, through the follows table.
     following: Mapped[list["User"]] = relationship(
         secondary="follows",
@@ -87,6 +90,9 @@ class Poem(Base):
     reactions: Mapped[list["Reaction"]] = relationship(
         back_populates="poem", cascade="all, delete-orphan", passive_deletes=True
     )
+    collections: Mapped[list["Collection"]] = relationship(
+        secondary="collection_poems", back_populates="poems", passive_deletes=True
+    )
 
 
 class Reaction(Base):
@@ -118,5 +124,37 @@ class Follow(Base):
     )
     followed_id: Mapped[int] = mapped_column(
         ForeignKey("users.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    created_at: Mapped[datetime] = timestamp()
+
+
+class Collection(Base):
+    __tablename__ = "collections"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    owner_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    name: Mapped[str] = mapped_column(String(100))
+    description: Mapped[str | None] = mapped_column(String(500))
+    created_at: Mapped[datetime] = timestamp()
+
+    owner: Mapped[User] = relationship(back_populates="collections")
+    # Many-to-many with poems, through the collection_poems table.
+    poems: Mapped[list[Poem]] = relationship(
+        secondary="collection_poems", back_populates="collections", passive_deletes=True
+    )
+
+
+class CollectionPoem(Base):
+    """A poem's place in a collection. The primary key allows it once."""
+
+    __tablename__ = "collection_poems"
+
+    collection_id: Mapped[int] = mapped_column(
+        ForeignKey("collections.id", ondelete="CASCADE"), primary_key=True
+    )
+    poem_id: Mapped[int] = mapped_column(
+        ForeignKey("poems.id", ondelete="CASCADE"), primary_key=True, index=True
     )
     created_at: Mapped[datetime] = timestamp()

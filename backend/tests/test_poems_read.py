@@ -3,18 +3,13 @@ from datetime import UTC, datetime, timedelta
 import pytest
 
 from app.models import Poem, Reaction
-from app.security import create_access_token
-from tests.factories import make_user
+from tests.factories import make_user, signed_in
 
 START = datetime(2026, 1, 1, tzinfo=UTC)
 
 
 def make_poem(author, title="Low Tide", body="The sea steps back.", day=0):
     return Poem(author=author, title=title, body=body, created_at=START + timedelta(days=day))
-
-
-def signed_in(user):
-    return {"Authorization": f"Bearer {create_access_token(user.id)}"}
 
 
 def titles(response):

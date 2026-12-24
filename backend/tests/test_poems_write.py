@@ -4,14 +4,9 @@ import pytest
 from sqlalchemy import func, select
 
 from app.models import Collection, Poem, Reaction
-from app.security import create_access_token
-from tests.factories import make_user
+from tests.factories import make_user, signed_in
 
 LONG_AGO = datetime(2026, 1, 1, tzinfo=UTC)
-
-
-def signed_in(user):
-    return {"Authorization": f"Bearer {create_access_token(user.id)}"}
 
 
 @pytest.fixture

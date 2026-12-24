@@ -84,6 +84,17 @@ class PublicUser(BaseModel):
     username: str
 
 
+class ProfileResponse(BaseModel):
+    """A user's public profile, with no email."""
+
+    username: str
+    created_at: datetime
+    poem_count: int
+    follower_count: int
+    following_count: int
+    is_following: bool
+
+
 ReactionName = Literal["like", "dislike"]
 
 

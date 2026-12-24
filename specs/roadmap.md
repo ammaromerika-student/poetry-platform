@@ -55,7 +55,7 @@ backend, React app and PostgreSQL run locally; and the health endpoint answers.
 ## Phase 2: Database schema
 
 - [x] 2.1 SQLAlchemy and Alembic setup, with a test database
-- [ ] 2.2 Users and poems
+- [x] 2.2 Users and poems
 - [ ] 2.3 Reactions and follows
 - [ ] 2.4 Collections and collection poems
 - [ ] 2.5 Seed script with sample users, poems and collections

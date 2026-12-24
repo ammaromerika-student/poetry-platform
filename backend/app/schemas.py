@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Annotated
+from typing import Annotated, Generic, Literal, TypeVar
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field
 
@@ -39,3 +39,33 @@ class AccountResponse(BaseModel):
     username: str
     email: str
     created_at: datetime
+
+
+Item = TypeVar("Item")
+
+
+class Page(BaseModel, Generic[Item]):
+    """One page of a list. `total` counts every match, not only this page."""
+
+    items: list[Item]
+    total: int
+
+
+class PublicUser(BaseModel):
+    """Another user, as anyone may see them."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    username: str
+
+
+class PoemResponse(BaseModel):
+    id: int
+    title: str
+    body: str
+    author: PublicUser
+    created_at: datetime
+    updated_at: datetime
+    like_count: int
+    dislike_count: int
+    my_reaction: Literal["like", "dislike"] | None

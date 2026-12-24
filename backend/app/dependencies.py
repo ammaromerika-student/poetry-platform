@@ -1,6 +1,7 @@
+from dataclasses import dataclass
 from typing import Annotated
 
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Query, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
@@ -26,3 +27,26 @@ def current_user(
             headers={"WWW-Authenticate": "Bearer"},
         )
     return user
+
+
+def optional_user(
+    request: Request,
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
+    db: Annotated[Session, Depends(get_db)],
+) -> User | None:
+    """The signed-in user, or None for a visitor. A bad token is still rejected."""
+    if "Authorization" not in request.headers:
+        return None
+    return current_user(credentials, db)
+
+
+# The largest id or offset the database's integer type holds.
+MAX_INT = 2**31 - 1
+
+
+@dataclass
+class Pagination:
+    """The limit and offset that every list endpoint accepts."""
+
+    limit: Annotated[int, Query(ge=1, le=100)] = 20
+    offset: Annotated[int, Query(ge=0, le=MAX_INT)] = 0

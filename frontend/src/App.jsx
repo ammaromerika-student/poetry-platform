@@ -3,8 +3,10 @@ import { BrowserRouter, Route, Routes } from 'react-router'
 import Header from './components/Header'
 import ProtectedRoute from './components/ProtectedRoute'
 import AccountPage from './pages/AccountPage'
+import ComingSoonPage from './pages/ComingSoonPage'
 import HomePage from './pages/HomePage'
 import LoginPage from './pages/LoginPage'
+import NotFoundPage from './pages/NotFoundPage'
 import RegisterPage from './pages/RegisterPage'
 import { useAuthStore } from './stores/authStore'
 
@@ -23,9 +25,21 @@ export default function App() {
         {/* The keys reset the form's state when moving between the two pages. */}
         <Route path="/login" element={<LoginPage key="login" />} />
         <Route path="/register" element={<RegisterPage key="register" />} />
+        <Route path="/poems/:id" element={<ComingSoonPage title="Poem" />} />
+        <Route path="/users/:username" element={<ComingSoonPage title="Profile" />} />
+        <Route path="/collections" element={<ComingSoonPage title="Collections" />} />
+        <Route path="/collections/:id" element={<ComingSoonPage title="Collection" />} />
         <Route element={<ProtectedRoute />}>
           <Route path="/account" element={<AccountPage />} />
+          <Route path="/poems/new" element={<ComingSoonPage title="Write a poem" />} />
+          <Route path="/poems/:id/edit" element={<ComingSoonPage title="Edit poem" />} />
+          <Route path="/collections/new" element={<ComingSoonPage title="New collection" />} />
+          <Route
+            path="/collections/:id/edit"
+            element={<ComingSoonPage title="Edit collection" />}
+          />
         </Route>
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   )

@@ -91,7 +91,7 @@ step includes its own tests.
 
 Every page handles loading, empty and error states, and is checked at phone width.
 
-- [ ] 5.1 App shell: routing, navigation, base styles
+- [x] 5.1 App shell: routing, navigation, base styles
 - [ ] 5.2 Browse and read poems
 - [ ] 5.3 Create, edit and delete poems
 - [ ] 5.4 Like and dislike

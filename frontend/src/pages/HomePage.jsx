@@ -1,30 +1,11 @@
-import { useEffect } from 'react'
-import { useHealthStore } from '../stores/healthStore'
+import { Empty } from '../components/States'
 
 export default function HomePage() {
-  const { status, error, checkHealth } = useHealthStore()
-
-  useEffect(() => {
-    checkHealth()
-  }, [checkHealth])
-
   return (
     <main className="page">
       <h1>Poetry Platform</h1>
       <p>A place to publish, discover and collect poems.</p>
-
-      <section className="status" aria-live="polite">
-        {status === 'loading' && <p>Checking the server…</p>}
-        {status === 'ok' && <p className="status-ok">The server and database are running.</p>}
-        {status === 'error' && (
-          <>
-            <p className="status-error">{error}</p>
-            <button type="button" onClick={checkHealth}>
-              Try again
-            </button>
-          </>
-        )}
-      </section>
+      <Empty>Poems will appear here soon.</Empty>
     </main>
   )
 }

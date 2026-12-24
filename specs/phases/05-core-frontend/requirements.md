@@ -27,8 +27,8 @@ The server health check is removed from the home page.
 
 ## Behaviour
 
-- **Navigation:** Home and Collections for everyone; Write and your profile for
-  members; Log in and Register for visitors; Log out for members.
+- **Navigation:** Home and Collections for everyone; Write, your profile and
+  Account for members; Log in and Register for visitors; Log out for members.
 - **Home tabs:** "All" lists every poem, newest first. "Following" lists the
   feed; a visitor is asked to log in.
 - **Search:** finds text in titles and bodies on "All".

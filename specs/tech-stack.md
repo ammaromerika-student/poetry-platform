@@ -72,6 +72,7 @@ installation.
 ## Automation
 
 - **n8n (required)**, run locally through Docker Compose
+- It is triggered by a webhook or a schedule.
 - The workflow runs against the app through its HTTP API, never by connecting to
   the database directly.
 - The workflow's JSON export is committed in `automation/`. Tokens and passwords
@@ -80,7 +81,8 @@ installation.
 
 ## Testing and CI
 
-- **Unit tests (required)**: written with pytest, alongside the code they cover
+- **Unit tests (required)**: written with pytest for the backend logic of every
+  phase, alongside the code they cover
 - **Tests run in CI on every pull request (required)**, using GitHub Actions
 - A pull request is merged only when its checks pass.
 
@@ -88,6 +90,9 @@ installation.
 
 - **Terraform (required)**: all infrastructure is written as code in `infra/`,
   with nothing created by hand in the host's console
+- **Every merge to `main` deploys (required)**, then a check of the live
+  `/api/health` must return `200`
+- Secrets are stored in GitHub Actions and the host, never in Git.
 - The host is open, but it must have a Terraform provider.
 - Terraform state and `.tfvars` files can contain secrets, so they are never
   committed.

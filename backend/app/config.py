@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=BACKEND_DIR / ".env", extra="ignore")
 
     database_url: str
+    test_database_url: str | None = None
     cors_origins: str = "http://localhost:5173"
 
     @property

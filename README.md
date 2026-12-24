@@ -62,19 +62,29 @@ The example settings work as they are for local development.
 docker compose up -d --wait
 ```
 
-**2. Backend**, in a second terminal:
+**2. Backend**, in a second terminal. It creates or updates the tables, adds
+sample data, then starts the API:
 
 ```powershell
 # Windows
 cd backend
+.venv\Scripts\python.exe -m alembic upgrade head
+.venv\Scripts\python.exe -m app.seed
 .venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
 ```bash
 # macOS and Linux
 cd backend
+.venv/bin/python -m alembic upgrade head
+.venv/bin/python -m app.seed
 .venv/bin/python -m uvicorn app.main:app --reload
 ```
+
+The sample users are `amal`, `badr` and `celine` (`amal@example.com` and so on).
+They all use the password `poetry-sample-1`, which will work once log in is built.
+The seed script does nothing if the database already has users. The password is
+public, so never load this data into a live app.
 
 **3. Frontend**, in a third terminal:
 
@@ -94,9 +104,13 @@ The app's page should say "The server and database are running."
 **To stop:** press Ctrl+C in the backend and frontend terminals, then run
 `docker compose stop`. Your data is kept. `docker compose down -v` deletes it.
 
+After pulling new changes, install the requirements again (see first-time setup)
+and run `alembic upgrade head` as above.
+
 ## Tests and checks
 
-Backend tests, from `backend/`:
+Backend tests, from `backend/`. Start the database first: the tests use a
+separate `poetry_test` database, which they create if it is missing.
 
 ```powershell
 # Windows
@@ -120,6 +134,7 @@ npm run build
 | File | Setting | Purpose |
 | --- | --- | --- |
 | `backend/.env` | `DATABASE_URL` | PostgreSQL connection |
+| `backend/.env` | `TEST_DATABASE_URL` | Database for the tests; its name must end in `_test` |
 | `backend/.env` | `CORS_ORIGINS` | Frontend addresses allowed to call the API, separated by commas |
 | `frontend/.env` | `VITE_API_URL` | Address of the backend |
 

@@ -1,13 +1,14 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import User
-from app.schemas import AccountResponse, RegisterRequest
-from app.security import hash_password
+from app.schemas import AccountResponse, LoginRequest, RegisterRequest, TokenResponse
+from app.security import create_access_token, hash_password, verify_password
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -36,3 +37,12 @@ def register(data: RegisterRequest, db: Annotated[Session, Depends(get_db)]) -> 
             raise
         raise HTTPException(status.HTTP_409_CONFLICT, message) from error
     return user
+
+
+@router.post("/login", response_model=TokenResponse)
+def login(data: LoginRequest, db: Annotated[Session, Depends(get_db)]) -> TokenResponse:
+    user = db.scalars(select(User).where(func.lower(User.email) == data.email)).one_or_none()
+    # The same answer for both, so log in does not reveal which emails have accounts.
+    if user is None or not verify_password(data.password, user.password_hash):
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Wrong email or password.")
+    return TokenResponse(access_token=create_access_token(user.id))

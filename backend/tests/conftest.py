@@ -2,6 +2,8 @@ import os
 
 # Set before the app is imported, so tests never depend on a local .env file.
 os.environ["DATABASE_URL"] = "postgresql+psycopg://test:test@127.0.0.1:1/test"
+os.environ["JWT_SECRET"] = "test-secret-that-is-at-least-32-characters"
+os.environ["JWT_EXPIRE_MINUTES"] = "60"
 os.environ["CORS_ORIGINS"] = "http://localhost:5173, http://example.test"
 
 import pytest
@@ -10,6 +12,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
 from app.config import settings
+from app.database import get_db
 from app.main import app
 from tests.database import create_if_missing, migrate
 
@@ -36,6 +39,13 @@ def db(test_engine):
         with Session(bind=connection, join_transaction_mode="create_savepoint") as session:
             yield session
         transaction.rollback()
+
+
+@pytest.fixture
+def api(client, db):
+    """The API, using the test database."""
+    app.dependency_overrides[get_db] = lambda: db
+    return client
 
 
 @pytest.fixture

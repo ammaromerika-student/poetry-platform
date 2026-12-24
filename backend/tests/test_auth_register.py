@@ -1,19 +1,10 @@
 import pytest
 from sqlalchemy import select
 
-from app.database import get_db
-from app.main import app
 from app.models import User
 from app.security import password_hash
 
 VALID = {"username": "dana_1", "email": "Dana@Example.com", "password": "a-long-password"}
-
-
-@pytest.fixture
-def api(client, db):
-    """The API, using the test database."""
-    app.dependency_overrides[get_db] = lambda: db
-    return client
 
 
 def register(api, **changes):

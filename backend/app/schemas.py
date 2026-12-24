@@ -1,18 +1,33 @@
 from datetime import datetime
+from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field
+
+
+# A simple shape check: name@domain.tld, without spaces or null characters.
+# Lower-cased after checking, so the case typed never matters.
+Email = Annotated[
+    str,
+    Field(max_length=254, pattern=r"^[^@\s\x00]+@[^@\s\x00]+\.[^@\s\x00]+$"),
+    AfterValidator(str.lower),
+]
 
 
 class RegisterRequest(BaseModel):
     username: str = Field(pattern=r"^[A-Za-z0-9_]{3,30}$")
-    # A simple shape check: name@domain.tld, without spaces or null characters.
-    email: str = Field(max_length=254, pattern=r"^[^@\s\x00]+@[^@\s\x00]+\.[^@\s\x00]+$")
+    email: Email
     password: str = Field(min_length=8, max_length=128)
 
-    @field_validator("email")
-    @classmethod
-    def lower_email(cls, value: str) -> str:
-        return value.lower()
+
+class LoginRequest(BaseModel):
+    email: Email
+    # No minimum: a wrong password is a failed log in, not invalid input.
+    password: str = Field(max_length=128)
+
+
+class TokenResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
 
 
 class AccountResponse(BaseModel):

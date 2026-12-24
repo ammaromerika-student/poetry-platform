@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.config import settings
-from app.routers import auth, health
+from app.routers import auth, collections, feed, health, poems, users
 
 app = FastAPI(title="Poetry Platform API")
 
@@ -18,6 +18,10 @@ app.add_middleware(
 
 app.include_router(health.router, prefix="/api")
 app.include_router(auth.router, prefix="/api")
+app.include_router(poems.router, prefix="/api")
+app.include_router(collections.router, prefix="/api")
+app.include_router(users.router, prefix="/api")
+app.include_router(feed.router, prefix="/api")
 
 
 @app.exception_handler(RequestValidationError)

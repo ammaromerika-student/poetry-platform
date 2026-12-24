@@ -77,12 +77,12 @@ requests without a valid token; protected pages need a login; and tests pass.
 
 ## Phase 4: Core backend
 
-- [ ] 4.1 Read poems: paginated list and detail
-- [ ] 4.2 Write poems: create, update, delete, owner only
-- [ ] 4.3 Reactions: set, switch and clear, with counts on poems
-- [ ] 4.4 Profiles and follows, with a feed of followed users' poems
-- [ ] 4.5 Collections: create, read, update, delete, owner only
-- [ ] 4.6 Add poems to and remove them from collections
+- [x] 4.1 Read poems: paginated list and detail
+- [x] 4.2 Write poems: create, update, delete, owner only
+- [x] 4.3 Reactions: set, switch and clear, with counts on poems
+- [x] 4.4 Profiles and follows, with a feed of followed users' poems
+- [x] 4.5 Collections: create, read, update, delete, owner only
+- [x] 4.6 Add poems to and remove them from collections
 
 **Done when** the endpoints for all main entities are validated and tested. Each
 step includes its own tests.

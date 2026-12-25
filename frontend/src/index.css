@@ -231,6 +231,12 @@ button.reaction[aria-pressed='true'] {
   color: var(--muted);
 }
 
+.profile a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .profile > button {
   margin-top: 0.5rem;
 }

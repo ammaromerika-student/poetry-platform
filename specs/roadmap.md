@@ -97,7 +97,7 @@ Every page handles loading, empty and error states, and is checked at phone widt
 - [x] 5.4 Like and dislike
 - [x] 5.5 Profiles, follow button and following feed
 - [x] 5.6 Collections: list, detail, create, edit, delete
-- [ ] 5.7 Add a poem to a collection from the poem page
+- [x] 5.7 Add a poem to a collection from the poem page
 - [ ] 5.8 Protect every page that needs an account, such as the poem and collection forms
 
 **Done when** React pages for all main entities work using the API.

@@ -1,5 +1,6 @@
 import { useCallback } from 'react'
 import { useParams } from 'react-router'
+import AddToCollection from '../components/AddToCollection'
 import OwnerActions from '../components/OwnerActions'
 import PoemCard from '../components/PoemCard'
 import PoemNotFound from '../components/PoemNotFound'
@@ -31,6 +32,7 @@ export default function PoemPage() {
           afterDelete="/"
         />
       )}
+      {poem && <AddToCollection key={poem.id} poemId={poem.id} />}
     </main>
   )
 }

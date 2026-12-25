@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
+import { useSendToLogIn } from '../services/useSendToLogIn'
 import { useAuthStore } from '../stores/authStore'
 
 // Edit and Delete, shown to the owner. The API checks ownership too.
@@ -7,6 +8,7 @@ import { useAuthStore } from '../stores/authStore'
 export default function OwnerActions({ editTo, confirmText, onDelete, afterDelete }) {
   const { token, logOut } = useAuthStore()
   const navigate = useNavigate()
+  const sendToLogIn = useSendToLogIn()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
 
@@ -20,7 +22,7 @@ export default function OwnerActions({ editTo, confirmText, onDelete, afterDelet
     } catch (deleteError) {
       if (deleteError.status === 401) {
         logOut()
-        return
+        return sendToLogIn()
       }
       setError(deleteError.message)
       setBusy(false)

@@ -3,10 +3,13 @@ import { BrowserRouter, Route, Routes } from 'react-router'
 import Header from './components/Header'
 import ProtectedRoute from './components/ProtectedRoute'
 import AccountPage from './pages/AccountPage'
-import ComingSoonPage from './pages/ComingSoonPage'
+import CollectionPage from './pages/CollectionPage'
+import CollectionsPage from './pages/CollectionsPage'
+import EditCollectionPage from './pages/EditCollectionPage'
 import EditPoemPage from './pages/EditPoemPage'
 import HomePage from './pages/HomePage'
 import LoginPage from './pages/LoginPage'
+import NewCollectionPage from './pages/NewCollectionPage'
 import NewPoemPage from './pages/NewPoemPage'
 import NotFoundPage from './pages/NotFoundPage'
 import PoemPage from './pages/PoemPage'
@@ -31,17 +34,14 @@ export default function App() {
         <Route path="/register" element={<RegisterPage key="register" />} />
         <Route path="/poems/:id" element={<PoemPage />} />
         <Route path="/users/:username" element={<ProfilePage />} />
-        <Route path="/collections" element={<ComingSoonPage title="Collections" />} />
-        <Route path="/collections/:id" element={<ComingSoonPage title="Collection" />} />
+        <Route path="/collections" element={<CollectionsPage />} />
+        <Route path="/collections/:id" element={<CollectionPage />} />
         <Route element={<ProtectedRoute />}>
           <Route path="/account" element={<AccountPage />} />
           <Route path="/poems/new" element={<NewPoemPage />} />
           <Route path="/poems/:id/edit" element={<EditPoemPage />} />
-          <Route path="/collections/new" element={<ComingSoonPage title="New collection" />} />
-          <Route
-            path="/collections/:id/edit"
-            element={<ComingSoonPage title="Edit collection" />}
-          />
+          <Route path="/collections/new" element={<NewCollectionPage />} />
+          <Route path="/collections/:id/edit" element={<EditCollectionPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

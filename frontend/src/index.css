@@ -230,12 +230,28 @@ button.reaction[aria-pressed='true'] {
   color: var(--muted);
 }
 
-.profile button {
+.profile > button {
   margin-top: 0.5rem;
 }
 
 .profile p.status-error {
   color: var(--error);
+}
+
+.profile p.description {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.remove {
+  margin: -0.5rem 0 1.5rem;
+}
+
+.remove button {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .search {

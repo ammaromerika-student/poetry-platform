@@ -4,7 +4,7 @@ import OwnerActions from '../components/OwnerActions'
 import PoemCard from '../components/PoemCard'
 import PoemNotFound from '../components/PoemNotFound'
 import { ErrorMessage, Loading } from '../components/States'
-import { getPoem } from '../services/api'
+import { deletePoem, getPoem } from '../services/api'
 import { useApi } from '../services/useApi'
 import { useAuthStore } from '../stores/authStore'
 
@@ -23,7 +23,14 @@ export default function PoemPage() {
       {missing && <PoemNotFound />}
       {error && !missing && <ErrorMessage message={error.message} onRetry={reload} />}
       {poem && <PoemCard poem={poem} single />}
-      {poem && poem.author.username === user?.username && <OwnerActions poem={poem} />}
+      {poem && poem.author.username === user?.username && (
+        <OwnerActions
+          editTo={`/poems/${poem.id}/edit`}
+          confirmText={`Delete “${poem.title}”? This cannot be undone.`}
+          onDelete={(token) => deletePoem(poem.id, token)}
+          afterDelete="/"
+        />
+      )}
     </main>
   )
 }

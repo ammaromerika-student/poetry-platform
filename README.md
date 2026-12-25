@@ -100,7 +100,7 @@ npm run dev
 | API documentation | http://127.0.0.1:8000/docs |
 | Health check | http://127.0.0.1:8000/api/health |
 
-The app's page should say "The server and database are running."
+The health check should answer `{"status":"ok","database":"ok"}`.
 
 **To stop:** press Ctrl+C in the backend and frontend terminals, then run
 `docker compose stop`. Your data is kept. `docker compose down -v` deletes it.
@@ -150,8 +150,8 @@ one.
 
 - **"failed to connect to the docker API":** Docker Desktop is not running. Start
   it and wait until the engine is ready.
-- **"The server is running, but its database is not":** run
-  `docker compose up -d --wait`, then select **Try again**.
+- **The app says "Something went wrong" or the health check reports the database
+  as unavailable:** run `docker compose up -d --wait`, then reload.
 - **"Could not reach the server":** the backend is not running, or
   `VITE_API_URL` is wrong. Open the app at `localhost:5173`, not
   `127.0.0.1:5173`, because the API only accepts the address in `CORS_ORIGINS`.

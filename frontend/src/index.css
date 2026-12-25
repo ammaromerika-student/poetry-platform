@@ -1,12 +1,19 @@
 :root {
-  --text: #22282b;
-  --muted: #5a6468;
-  --background: #fbfaf7;
-  --border: #d9d7cf;
-  --accent: #2f4a3f;
-  --error: #a3261b;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
+  /* Sage greens. Text colours keep at least 4.5:1 contrast on the backgrounds. */
+  --text: #1f2a22;
+  --muted: #4c5a4e;
+  --background: #f4f6f1;
+  --surface: #fff;
+  --sage: #dbe4d5;
+  --border: #b9c6b4;
+  --accent: #3f5e45;
+  --error: #9b2c20;
+  /* Fonts already on the device, so nothing is downloaded. */
+  --mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'Liberation Mono',
+    monospace;
+  color-scheme: light;
+  font-family: var(--mono);
+  line-height: 1.6;
   color: var(--text);
   background: var(--background);
 }
@@ -32,7 +39,7 @@ button {
   min-height: 44px;
   padding: 0 1.25rem;
   font: inherit;
-  color: #fff;
+  color: var(--surface);
   background: var(--accent);
   border: 0;
   border-radius: 6px;
@@ -47,7 +54,9 @@ button {
 
 .page h1 {
   margin: 0;
-  font-family: Georgia, serif;
+  font-size: 1.6rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 .page > p {
@@ -57,6 +66,7 @@ button {
 
 .status {
   padding: 1rem;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 6px;
 }
@@ -84,6 +94,7 @@ button {
   justify-content: space-between;
   gap: 0.5rem 1rem;
   padding: 0.5rem 1rem;
+  background: var(--sage);
   border-bottom: 1px solid var(--border);
 }
 
@@ -100,8 +111,13 @@ button {
   min-height: 44px;
 }
 
+.header nav a.active {
+  font-weight: bold;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
 .brand {
-  font-family: Georgia, serif;
   font-weight: bold;
 }
 
@@ -121,13 +137,54 @@ button {
 }
 
 /* 16px or more, so phones do not zoom in on focus. */
-.form input {
+.form input,
+.form textarea,
+.form select,
+.search input {
   width: 100%;
   min-height: 44px;
   padding: 0 0.75rem;
   font: inherit;
   border: 1px solid var(--border);
   border-radius: 6px;
+}
+
+.form textarea {
+  padding: 0.5rem 0.75rem;
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.form .actions {
+  margin-top: 0;
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+button.danger {
+  background: var(--error);
+}
+
+button.reaction {
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--accent);
+}
+
+button.reaction[aria-pressed='true'] {
+  color: var(--surface);
+  background: var(--accent);
 }
 
 .form small {
@@ -145,6 +202,137 @@ button {
 .details dd {
   margin: 0 0 1rem;
   overflow-wrap: anywhere;
+}
+
+.tabs {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.tabs a[aria-current='page'] {
+  font-weight: bold;
+  border-bottom: 3px solid var(--accent);
+}
+
+.profile {
+  margin-bottom: 1.5rem;
+}
+
+.profile p {
+  margin: 0.25rem 0;
+  color: var(--muted);
+}
+
+.profile a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.profile > button {
+  margin-top: 0.5rem;
+}
+
+.profile p.status-error {
+  color: var(--error);
+}
+
+.profile p.description {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.remove {
+  margin: -0.5rem 0 1.5rem;
+}
+
+.remove button {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.collect {
+  margin-top: 1.5rem;
+}
+
+.collect .form {
+  gap: 0.75rem;
+  margin-top: 0;
+}
+
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.search input {
+  flex: 1 1 12rem;
+  width: auto;
+  min-width: 0;
+}
+
+.poem {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.poem h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.poem a,
+.pagination a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.poem p {
+  margin: 0;
+}
+
+.poem-author {
+  color: var(--muted);
+}
+
+/* Keeps line breaks and indentation, and wraps long lines. */
+.poem p.poem-body {
+  margin: 0.75rem 0;
+  white-space: pre-wrap;
+}
+
+.poem-single {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.pagination {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pagination > :last-child {
+  justify-self: end;
 }
 
 @media (min-width: 640px) {

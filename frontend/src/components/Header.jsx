@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link, NavLink } from 'react-router'
 import { useAuthStore } from '../stores/authStore'
 
 export default function Header() {
@@ -10,12 +10,18 @@ export default function Header() {
         Poetry Platform
       </Link>
 
-      <nav aria-label="Account">
+      <nav aria-label="Main">
+        <NavLink to="/" end>
+          Home
+        </NavLink>
+        <NavLink to="/collections">Collections</NavLink>
         {user && (
           <>
-            <Link to="/account" className="username">
+            <NavLink to="/poems/new">Write</NavLink>
+            <NavLink to={`/users/${user.username}`} className="username">
               {user.username}
-            </Link>
+            </NavLink>
+            <NavLink to="/account">Account</NavLink>
             <button type="button" onClick={logOut}>
               Log out
             </button>
@@ -35,8 +41,8 @@ export default function Header() {
         )}
         {!user && !token && (
           <>
-            <Link to="/login">Log in</Link>
-            <Link to="/register">Register</Link>
+            <NavLink to="/login">Log in</NavLink>
+            <NavLink to="/register">Register</NavLink>
           </>
         )}
       </nav>

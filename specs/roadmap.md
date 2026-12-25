@@ -91,14 +91,14 @@ step includes its own tests.
 
 Every page handles loading, empty and error states, and is checked at phone width.
 
-- [ ] 5.1 App shell: routing, navigation, base styles
-- [ ] 5.2 Browse and read poems
-- [ ] 5.3 Create, edit and delete poems
-- [ ] 5.4 Like and dislike
-- [ ] 5.5 Profiles, follow button and following feed
-- [ ] 5.6 Collections: list, detail, create, edit, delete
-- [ ] 5.7 Add a poem to a collection from the poem page
-- [ ] 5.8 Protect every page that needs an account, such as the poem and collection forms
+- [x] 5.1 App shell: routing, navigation, base styles
+- [x] 5.2 Browse and read poems
+- [x] 5.3 Create, edit and delete poems
+- [x] 5.4 Like and dislike
+- [x] 5.5 Profiles, follow button and following feed
+- [x] 5.6 Collections: list, detail, create, edit, delete
+- [x] 5.7 Add a poem to a collection from the poem page
+- [x] 5.8 Protect every page that needs an account, such as the poem and collection forms
 
 **Done when** React pages for all main entities work using the API.
 

@@ -10,6 +10,7 @@ import LoginPage from './pages/LoginPage'
 import NewPoemPage from './pages/NewPoemPage'
 import NotFoundPage from './pages/NotFoundPage'
 import PoemPage from './pages/PoemPage'
+import ProfilePage from './pages/ProfilePage'
 import RegisterPage from './pages/RegisterPage'
 import { useAuthStore } from './stores/authStore'
 
@@ -29,7 +30,7 @@ export default function App() {
         <Route path="/login" element={<LoginPage key="login" />} />
         <Route path="/register" element={<RegisterPage key="register" />} />
         <Route path="/poems/:id" element={<PoemPage />} />
-        <Route path="/users/:username" element={<ComingSoonPage title="Profile" />} />
+        <Route path="/users/:username" element={<ProfilePage />} />
         <Route path="/collections" element={<ComingSoonPage title="Collections" />} />
         <Route path="/collections/:id" element={<ComingSoonPage title="Collection" />} />
         <Route element={<ProtectedRoute />}>

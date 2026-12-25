@@ -1,13 +1,11 @@
 import { useCallback } from 'react'
-import { Link, useSearchParams } from 'react-router'
-import Pagination from '../components/Pagination'
-import PoemCard from '../components/PoemCard'
-import { Empty, ErrorMessage, Loading } from '../components/States'
-import { getPoems } from '../services/api'
+import { Link, Navigate, useSearchParams } from 'react-router'
+import PoemList from '../components/PoemList'
+import { getFeed, getPoems } from '../services/api'
 import { PAGE_SIZE, usePageNumber } from '../services/paging'
-import { useApi } from '../services/useApi'
+import { useAuthStore } from '../stores/authStore'
 
-export default function HomePage() {
+function AllPoems() {
   const [searchParams, setSearchParams] = useSearchParams()
   const q = searchParams.get('q')?.trim().slice(0, 100) ?? ''
   const page = usePageNumber()
@@ -16,7 +14,6 @@ export default function HomePage() {
     (token) => getPoems({ limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE, q }, token),
     [page, q],
   )
-  const { data, error, loading, reload } = useApi(load)
 
   // A new search starts again at page 1.
   function handleSearch(event) {
@@ -26,10 +23,7 @@ export default function HomePage() {
   }
 
   return (
-    <main className="page">
-      <h1>Poetry Platform</h1>
-      <p>A place to publish, discover and collect poems.</p>
-
+    <>
       <form className="search" role="search" onSubmit={handleSearch}>
         {/* The key refills the box when Back or Forward changes the search. */}
         <input
@@ -48,28 +42,65 @@ export default function HomePage() {
           Results for “{q}”. <Link to="/">Show all poems</Link>
         </p>
       )}
+      <PoemList
+        load={load}
+        empty={
+          q ? (
+            'No poems match. Try other words.'
+          ) : (
+            <>
+              No poems yet. <Link to="/poems/new">Write the first one</Link>.
+            </>
+          )
+        }
+      />
+    </>
+  )
+}
 
-      {loading && <Loading />}
-      {error && <ErrorMessage message={error.message} onRetry={reload} />}
-      {data && (
+// Poems by the users the member follows. A visitor is sent to log in.
+function Following() {
+  const token = useAuthStore((state) => state.token)
+  const page = usePageNumber()
+  const load = useCallback(
+    (currentToken) =>
+      getFeed({ limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE }, currentToken),
+    [page],
+  )
+
+  if (!token) return <Navigate to="/login" replace state={{ from: '/?tab=following' }} />
+
+  return (
+    <PoemList
+      load={load}
+      empty={
         <>
-          {data.items.map((poem) => (
-            <PoemCard key={poem.id} poem={poem} />
-          ))}
-          {data.items.length === 0 && (
-            <Empty>
-              {data.total > 0 && 'There are no poems on this page.'}
-              {data.total === 0 && q && 'No poems match. Try other words.'}
-              {data.total === 0 && !q && (
-                <>
-                  No poems yet. <Link to="/poems/new">Write the first one</Link>.
-                </>
-              )}
-            </Empty>
-          )}
-          <Pagination total={data.total} />
+          Nothing here yet. Open a poet’s name on <Link to="/">any poem</Link> to follow them.
         </>
-      )}
+      }
+    />
+  )
+}
+
+export default function HomePage() {
+  const [searchParams] = useSearchParams()
+  const following = searchParams.get('tab') === 'following'
+
+  return (
+    <main className="page">
+      <h1>Poetry Platform</h1>
+      <p>A place to publish, discover and collect poems.</p>
+
+      <nav className="tabs" aria-label="Poems">
+        <Link to="/" aria-current={following ? undefined : 'page'}>
+          All
+        </Link>
+        <Link to="/?tab=following" aria-current={following ? 'page' : undefined}>
+          Following
+        </Link>
+      </nav>
+
+      {following ? <Following /> : <AllPoems />}
     </main>
   )
 }

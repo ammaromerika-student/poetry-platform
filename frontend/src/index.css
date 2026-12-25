@@ -203,6 +203,41 @@ button.reaction[aria-pressed='true'] {
   overflow-wrap: anywhere;
 }
 
+.tabs {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.tabs a[aria-current='page'] {
+  font-weight: bold;
+  border-bottom: 3px solid var(--accent);
+}
+
+.profile {
+  margin-bottom: 1.5rem;
+}
+
+.profile p {
+  margin: 0.25rem 0;
+  color: var(--muted);
+}
+
+.profile button {
+  margin-top: 0.5rem;
+}
+
+.profile p.status-error {
+  color: var(--error);
+}
+
 .search {
   display: flex;
   flex-wrap: wrap;

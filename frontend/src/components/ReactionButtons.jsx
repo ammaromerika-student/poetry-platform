@@ -1,21 +1,16 @@
 import { useState } from 'react'
-import { useLocation, useNavigate } from 'react-router'
 import { clearReaction, setReaction } from '../services/api'
+import { useSendToLogIn } from '../services/useSendToLogIn'
 import { useAuthStore } from '../stores/authStore'
 
 // Like and Dislike, with their counts. Pressing the chosen one again clears it.
 export default function ReactionButtons({ poem }) {
   const { token, logOut } = useAuthStore()
-  const navigate = useNavigate()
-  const { pathname, search } = useLocation()
+  const sendToLogIn = useSendToLogIn()
   // Starts from the loaded poem, then follows what the reader presses.
   const [state, setState] = useState(poem)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
-
-  function sendToLogIn() {
-    navigate('/login', { state: { from: pathname + search } })
-  }
 
   async function react(reaction) {
     if (!token) return sendToLogIn()

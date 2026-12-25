@@ -175,6 +175,17 @@ button.danger {
   background: var(--error);
 }
 
+button.reaction {
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--accent);
+}
+
+button.reaction[aria-pressed='true'] {
+  color: var(--surface);
+  background: var(--accent);
+}
+
 .form small {
   color: var(--muted);
 }
@@ -230,8 +241,7 @@ button.danger {
   margin: 0;
 }
 
-.poem-author,
-.poem-counts {
+.poem-author {
   color: var(--muted);
 }
 

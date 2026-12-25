@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import ReactionButtons from './ReactionButtons'
 
 // A poem in a list, or on its own page where the title is the page's heading.
 export default function PoemCard({ poem, single = false }) {
@@ -12,9 +13,7 @@ export default function PoemCard({ poem, single = false }) {
       </p>
       {/* Plain text, never HTML. The styles keep its line breaks. */}
       <p className="poem-body">{poem.body}</p>
-      <p className="poem-counts">
-        Likes: {poem.like_count} · Dislikes: {poem.dislike_count}
-      </p>
+      <ReactionButtons poem={poem} />
     </article>
   )
 }

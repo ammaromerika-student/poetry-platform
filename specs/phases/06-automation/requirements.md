@@ -8,7 +8,7 @@ n8n builds a daily digest of the newest poems, using only the public API.
 
 | Part | Choice |
 | --- | --- |
-| Trigger | A schedule: every day at 08:00. It can also be run by hand |
+| Trigger | A schedule: every day at 08:00, Sarajevo time. It can also be run by hand |
 | Input | `GET /api/poems?limit=100`, newest first, with no log in |
 | Selection | Poems created in the 24 hours before the run |
 | Output | A Markdown file, `automation/output/digest-YYYY-MM-DD.md` |

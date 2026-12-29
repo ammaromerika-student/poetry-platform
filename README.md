@@ -56,7 +56,7 @@ The example settings work as they are for local development.
 
 ## Run the app
 
-**1. Database**, from the project folder:
+**1. Database and n8n**, from the project folder:
 
 ```
 docker compose up -d --wait
@@ -99,6 +99,7 @@ npm run dev
 | App | http://localhost:5173 |
 | API documentation | http://127.0.0.1:8000/docs |
 | Health check | http://127.0.0.1:8000/api/health |
+| n8n (automation) | http://localhost:5678 |
 
 The health check should answer `{"status":"ok","database":"ok"}`.
 
@@ -159,6 +160,6 @@ one.
   `backend/.env.example`.
 - **`jwt_secret` "Field required":** add `JWT_SECRET` from
   `backend/.env.example` to your `backend/.env`.
-- **A port is already in use:** the app needs 5173, 8000 and 5433. Stop whatever
+- **A port is already in use:** the app needs 5173, 8000, 5433 and 5678. Stop whatever
   is using the port. The database uses 5433 so that it does not clash with a
   PostgreSQL already installed on 5432.

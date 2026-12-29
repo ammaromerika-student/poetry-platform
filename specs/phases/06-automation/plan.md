@@ -11,9 +11,10 @@ roadmap.
 ## 6.2 Add n8n to Docker Compose
 
 - A pinned n8n image, its port bound to `127.0.0.1`, and a volume for its data
-- The API address `http://host.docker.internal:8000`, to reach the backend on
-  this computer
-- A time zone setting, and `automation/output/` mounted where n8n may write
+- The workflow reaches the backend on this computer at
+  `http://host.docker.internal:8000`
+- Time zone `Europe/Sarajevo`, and `automation/output/` mounted where n8n may
+  write
 - Ignore `automation/output/` in Git
 
 ## 6.3 Build the workflow

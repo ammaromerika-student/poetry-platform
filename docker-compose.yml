@@ -17,5 +17,30 @@ services:
       timeout: 3s
       retries: 15
 
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:3.7.6
+    environment:
+      # The daily digest runs at 08:00 in this time zone.
+      GENERIC_TIMEZONE: Europe/Sarajevo
+      TZ: Europe/Sarajevo
+      # The only folder workflows may read and write files in.
+      N8N_RESTRICT_FILE_ACCESS_TO: /home/node/.n8n-files
+      N8N_DIAGNOSTICS_ENABLED: "false"
+    ports:
+      # Reachable from this computer only.
+      - "127.0.0.1:5678:5678"
+    extra_hosts:
+      # The backend runs on this computer. Docker Desktop has this name already.
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./automation/output:/home/node/.n8n-files/output
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:5678/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
 volumes:
   db_data:
+  n8n_data:

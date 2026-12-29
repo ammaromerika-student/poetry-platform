@@ -1,3 +1,6 @@
+# Daily digest files written by n8n
+automation/output/
+
 # Secrets
 .env
 .env.*

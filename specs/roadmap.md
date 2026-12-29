@@ -129,7 +129,7 @@ Every page handles loading, empty and error states, and is checked at phone widt
 
 - [x] 8.1 Choose the RAG stack and record it in `tech-stack.md`
 - [x] 8.2 Index existing poems, and keep creates, edits and deletes in sync
-- [ ] 8.3 Ask endpoint: answers with sources, and says so when nothing relevant exists
+- [x] 8.3 Ask endpoint: answers with sources, and says so when nothing relevant exists
 - [ ] 8.4 Ask page, with links to the source poems
 - [ ] 8.5 Ask tool in the MCP server
 - [ ] 8.6 Tests for indexing, retrieval and sources, without calling a paid service

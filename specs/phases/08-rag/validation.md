@@ -11,7 +11,7 @@ The pull request is ready when every item is checked.
 ## Asking
 
 - [ ] A visitor gets an answer with sources that link to the poems
-- [ ] A question with no relevant poem says so, with no sources
+- [x] A question with no relevant poem says so, with no sources
 - [ ] With Ollama stopped, the page shows a clear error
 - [ ] The Ask page works at 360px and at desktop width
 - [ ] An agent can ask through the MCP server

@@ -6,6 +6,7 @@ A place to publish, discover and collect poems.
 - **Frontend:** React, Vite, Zustand
 - **Database:** PostgreSQL, in Docker
 - **Automation:** n8n, in Docker
+- **AI assistants:** an MCP server
 
 The project is built in phases. See [the roadmap](specs/roadmap.md) for progress,
 and [the mission](specs/mission.md) and [tech stack](specs/tech-stack.md) for the
@@ -142,6 +143,45 @@ On Linux, create `automation/output` yourself before starting n8n and make sure
 user 1000 can write to it. n8n also cannot reach a backend that listens only on
 `127.0.0.1`, so start it with `--host 0.0.0.0`, which makes it reachable from
 your network too.
+
+## MCP server
+
+`backend/mcp_server.py` lets an AI assistant search, read and publish poems. It
+uses the app's API, so the backend must be running.
+
+| Tool | What it does |
+| --- | --- |
+| `search_poems` | Finds poems by text or author, newest first |
+| `read_poem` | Reads one whole poem |
+| `create_poem` | Publishes a poem as your account |
+
+**1.** To allow publishing, put the account's email and password in
+`backend/.env`. Searching and reading work without them.
+
+```
+POETRY_EMAIL=you@example.com
+POETRY_PASSWORD=your-password
+```
+
+**2.** Connect it to Claude Code, once, from the project folder:
+
+```powershell
+# Windows
+claude mcp add poetry -- "$PWD\backend\.venv\Scripts\python.exe" "$PWD\backend\mcp_server.py"
+```
+
+```bash
+# macOS and Linux
+claude mcp add poetry -- "$PWD/backend/.venv/bin/python" "$PWD/backend/mcp_server.py"
+```
+
+**3.** Start a new Claude Code session in the project folder. `/mcp` should show
+`poetry` as connected. Then ask, for example, "Search the poetry platform for
+poems by amal" or "Publish a short poem about the sea".
+
+Published poems are public at once, so read what the assistant is about to
+publish before you allow it. Other assistants can run the same command over
+stdio.
 
 ## Tests and checks
 

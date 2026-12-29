@@ -17,8 +17,8 @@ The pull request is ready when every item is checked.
 ## Tests and setup
 
 - [x] `pytest` passes
-- [ ] The README explains how to connect the server
-- [ ] No password or token is committed
+- [x] The README explains how to connect the server
+- [x] No password or token is committed
 - [ ] Phase 7 is ticked off in the roadmap
 
 ## Proof

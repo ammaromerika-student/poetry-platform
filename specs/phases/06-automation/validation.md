@@ -20,5 +20,5 @@ The pull request is ready when every item is checked.
 
 ## Tests
 
-- [ ] `pytest` passes
+- [x] `pytest` passes
 - [ ] Phase 6 is ticked off in the roadmap

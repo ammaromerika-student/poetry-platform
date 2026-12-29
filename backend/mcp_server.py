@@ -95,5 +95,11 @@ def search_poems(
     return {"total": page["total"], "poems": poems}
 
 
+@server.tool(annotations=ToolAnnotations(read_only_hint=True))
+def read_poem(poem_id: Annotated[int, Field(ge=1)]) -> dict:
+    """Read one whole poem, by the id that search_poems returns."""
+    return full(call_api("GET", f"/api/poems/{poem_id}"))
+
+
 if __name__ == "__main__":
     server.run()

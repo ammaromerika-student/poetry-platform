@@ -30,7 +30,9 @@ roadmap.
 
 ## 6.5 Export
 
-- Export to `automation/daily-digest.json` and check it for secrets
+- Keep the workflow in `automation/daily-digest.json` and check it for secrets.
+  It is written by hand, because an n8n export includes the owner's name and
+  email address
 - Add import and run steps to `README.md`
 
 ## Finish

@@ -109,7 +109,7 @@ Every page handles loading, empty and error states, and is checked at phone widt
 - [x] 6.2 Add n8n to Docker Compose and connect it to the app
 - [x] 6.3 Build the workflow
 - [x] 6.4 Tests for any backend code the workflow relies on
-- [ ] 6.5 Export it to `automation/` without secrets, with import steps in the README
+- [x] 6.5 Export it to `automation/` without secrets, with import steps in the README
 
 **Done when** the workflow runs against the app and its export is committed.
 

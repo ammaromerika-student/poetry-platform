@@ -13,12 +13,12 @@ The pull request is ready when every item is checked.
 
 ## Export and setup
 
-- [ ] `automation/daily-digest.json` imports into a fresh n8n and runs
-- [ ] The export contains no secrets
-- [ ] The README explains how to import and run it
+- [x] `automation/daily-digest.json` imports into a fresh n8n and runs
+- [x] The export contains no secrets
+- [x] The README explains how to import and run it
 - [x] Digest files are ignored by Git
 
 ## Tests
 
 - [x] `pytest` passes
-- [ ] Phase 6 is ticked off in the roadmap
+- [x] Phase 6 is ticked off in the roadmap

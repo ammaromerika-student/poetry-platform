@@ -5,6 +5,7 @@ A place to publish, discover and collect poems.
 - **Backend:** Python, FastAPI, SQLAlchemy
 - **Frontend:** React, Vite, Zustand
 - **Database:** PostgreSQL, in Docker
+- **Automation:** n8n, in Docker
 
 The project is built in phases. See [the roadmap](specs/roadmap.md) for progress,
 and [the mission](specs/mission.md) and [tech stack](specs/tech-stack.md) for the
@@ -110,6 +111,37 @@ After pulling new changes, install the backend requirements and frontend
 packages again (see first-time setup)
 and run `alembic upgrade head` as above. Also copy any new settings from
 `backend/.env.example` into your `backend/.env`.
+
+## Daily poem digest
+
+An n8n workflow writes the poems of the last 24 hours to
+`automation/output/digest-YYYY-MM-DD.md`, every day at 08:00 Sarajevo time.
+It reads them from the public API and needs no passwords or tokens.
+
+**Import it**, once, from the project folder, after `docker compose up -d --wait`:
+
+```
+docker compose cp automation/daily-digest.json n8n:/tmp/daily-digest.json
+docker compose exec n8n n8n import:workflow --input=/tmp/daily-digest.json
+docker compose exec n8n n8n publish:workflow --id=dailyPoemDigest1
+docker compose restart n8n
+```
+
+Publishing turns the daily schedule on. Importing again replaces the workflow,
+including any changes made to it in n8n, and needs publishing again.
+
+**Run it now:** start the backend, open http://localhost:5678 (the first visit
+asks you to create a local account), open **Daily poem digest** and execute it
+with the **Run by hand** trigger. Then open the file in `automation/output/`.
+
+The scheduled run needs this computer, Docker and the backend to be running at
+08:00. A missed day is not made up later. To change the time zone, edit
+`GENERIC_TIMEZONE` and `TZ` in `docker-compose.yml`.
+
+On Linux, create `automation/output` yourself before starting n8n and make sure
+user 1000 can write to it. n8n also cannot reach a backend that listens only on
+`127.0.0.1`, so start it with `--host 0.0.0.0`, which makes it reachable from
+your network too.
 
 ## Tests and checks
 

@@ -115,7 +115,7 @@ Every page handles loading, empty and error states, and is checked at phone widt
 
 ## Phase 7: MCP server
 
-- [ ] 7.1 Choose the server library and authentication; record both in `tech-stack.md`
+- [x] 7.1 Choose the server library and authentication; record both in `tech-stack.md`
 - [ ] 7.2 Search poems tool
 - [ ] 7.3 Read poem tool
 - [ ] 7.4 Create poem tool, as a signed-in user

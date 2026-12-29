@@ -33,6 +33,8 @@ about the poems, and AI assistants can use the platform as an MCP tool.
 
 ## Later capabilities
 
+- **Daily digest:** an automated workflow collects the last day's new poems into
+  a file for whoever runs the platform. Nothing is sent to users.
 - **MCP server:** AI assistants can use the platform through tools.
 - **RAG knowledge base:** poems are indexed so users can ask questions about
   them and get answers that cite the poems used.

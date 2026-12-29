@@ -104,12 +104,12 @@ Every page handles loading, empty and error states, and is checked at phone widt
 
 ## Phase 6: Automation (n8n)
 
-- [ ] 6.1 Choose the workflow and its trigger, a webhook or a schedule, and record
+- [x] 6.1 Choose the workflow and its trigger, a webhook or a schedule, and record
   both in `tech-stack.md`
-- [ ] 6.2 Add n8n to Docker Compose and connect it to the app
-- [ ] 6.3 Build the workflow
-- [ ] 6.4 Tests for any backend code the workflow relies on
-- [ ] 6.5 Export it to `automation/` without secrets, with import steps in the README
+- [x] 6.2 Add n8n to Docker Compose and connect it to the app
+- [x] 6.3 Build the workflow
+- [x] 6.4 Tests for any backend code the workflow relies on
+- [x] 6.5 Export it to `automation/` without secrets, with import steps in the README
 
 **Done when** the workflow runs against the app and its export is committed.
 

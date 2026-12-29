@@ -4,7 +4,7 @@ It reaches the app only through its HTTP API.
 """
 
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any
 
 import httpx
 from mcp.server import MCPServer
@@ -84,7 +84,7 @@ def search_poems(
     author: str | None = None,
     limit: Annotated[int, Field(ge=1, le=50)] = 10,
     offset: Annotated[int, Field(ge=0)] = 0,
-) -> dict:
+) -> dict[str, Any]:
     """Find poems, newest first. `query` searches titles and text, `author` is a username.
 
     Returns the total number of matches and, for each poem, the start of its text.
@@ -99,7 +99,7 @@ def search_poems(
 
 
 @server.tool(annotations=ToolAnnotations(read_only_hint=True))
-def read_poem(poem_id: Annotated[int, Field(ge=1)]) -> dict:
+def read_poem(poem_id: Annotated[int, Field(ge=1)]) -> dict[str, Any]:
     """Read one whole poem, by the id that search_poems returns."""
     return full(call_api("GET", f"/api/poems/{poem_id}"))
 
@@ -116,7 +116,7 @@ def log_in() -> dict:
 
 
 @server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False))
-def create_poem(title: str, body: str) -> dict:
+def create_poem(title: str, body: str) -> dict[str, Any]:
     """Publish a poem as the signed-in member. Everyone can see it at once.
 
     Line breaks and indentation in `body` are kept. The title may have 200

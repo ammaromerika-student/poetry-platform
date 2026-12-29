@@ -119,7 +119,7 @@ Every page handles loading, empty and error states, and is checked at phone widt
 - [x] 7.2 Search poems tool
 - [x] 7.3 Read poem tool
 - [x] 7.4 Create poem tool, as a signed-in user
-- [ ] 7.5 Tests for every tool, including that writes need a signed-in user
+- [x] 7.5 Tests for every tool, including that writes need a signed-in user
 - [ ] 7.6 Connect an agent such as Claude Code, with setup steps in the README and
   proof of it working in the phase's `validation.md`
 

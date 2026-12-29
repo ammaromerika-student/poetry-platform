@@ -10,13 +10,13 @@ The pull request is ready when every item is checked.
 
 ## Errors
 
-- [ ] Publishing without sign-in settings, or with a wrong password, creates
+- [x] Publishing without sign-in settings, or with a wrong password, creates
       nothing and says why
-- [ ] A missing poem and a stopped backend give clear errors
+- [x] A missing poem and a stopped backend give clear errors
 
 ## Tests and setup
 
-- [ ] `pytest` passes
+- [x] `pytest` passes
 - [ ] The README explains how to connect the server
 - [ ] No password or token is committed
 - [ ] Phase 7 is ticked off in the roadmap

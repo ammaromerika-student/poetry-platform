@@ -7,7 +7,10 @@ pydantic-settings==2.16.4
 pwdlib[argon2]==0.4.2
 pyjwt==2.15.1
 
-# MCP server
+# Search index for asking about poems
+pgvector==0.5.1
+
+# MCP server, and calls to Ollama
 mcp==2.4.1
 httpx==0.29.0
 

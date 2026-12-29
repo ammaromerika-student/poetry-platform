@@ -4,7 +4,7 @@ The pull request is ready when every item is checked.
 
 ## Index
 
-- [ ] The command indexes the existing poems
+- [x] The command indexes the existing poems
 - [ ] Created, edited and deleted poems are reflected in answers
 - [ ] Publishing works with Ollama stopped
 

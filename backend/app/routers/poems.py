@@ -13,6 +13,7 @@ from app.dependencies import (
     current_user,
     optional_user,
 )
+from app.indexing import index_poem
 from app.models import Poem, Reaction, User
 from app.schemas import (
     Page,
@@ -163,6 +164,7 @@ def create_poem(
     poem = Poem(author=user, title=data.title, body=data.body)
     db.add(poem)
     db.commit()
+    index_poem(db, poem)
     return poem_response(db, user, poem.id)
 
 
@@ -176,6 +178,7 @@ def update_poem(
     for field, value in data.model_dump(exclude_unset=True).items():
         setattr(poem, field, value)
     db.commit()
+    index_poem(db, poem)
     return poem_response(db, user, poem.id)
 
 

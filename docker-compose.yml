@@ -1,6 +1,7 @@
 services:
   db:
-    image: postgres:17
+    # PostgreSQL 17 with the pgvector extension, for the search index.
+    image: pgvector/pgvector:1.0.0-pg17-trixie
     environment:
       # Local development only. Must match DATABASE_URL in backend/.env.
       POSTGRES_USER: poetry
@@ -16,6 +17,19 @@ services:
       interval: 2s
       timeout: 3s
       retries: 15
+
+  ollama:
+    image: ollama/ollama:0.40.26
+    ports:
+      # Reachable from this computer only.
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
 
   n8n:
     image: docker.n8n.io/n8nio/n8n:3.7.6
@@ -44,3 +58,4 @@ services:
 volumes:
   db_data:
   n8n_data:
+  ollama_data:

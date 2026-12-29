@@ -3,7 +3,7 @@ from sqlalchemy import inspect
 
 from tests.database import alembic_config
 
-TABLES = {"users", "poems", "reactions", "follows", "collections", "collection_poems"}
+TABLES = {"users", "poems", "reactions", "follows", "collections", "collection_poems", "poem_embeddings"}
 
 
 def table_names(engine):

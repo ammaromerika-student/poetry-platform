@@ -1,5 +1,6 @@
 from datetime import datetime
 
+from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
     CheckConstraint,
     DateTime,
@@ -11,6 +12,9 @@ from sqlalchemy import (
     func,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+
+# How many numbers the embedding model gives for a text.
+EMBEDDING_SIZE = 768
 
 # Predictable constraint names, so migrations can refer to them.
 NAMING_CONVENTION = {
@@ -158,3 +162,16 @@ class CollectionPoem(Base):
         ForeignKey("poems.id", ondelete="CASCADE"), primary_key=True, index=True
     )
     created_at: Mapped[datetime] = timestamp()
+
+
+class PoemEmbedding(Base):
+    """A poem's entry in the search index. The database deletes it with the poem."""
+
+    __tablename__ = "poem_embeddings"
+
+    poem_id: Mapped[int] = mapped_column(
+        ForeignKey("poems.id", ondelete="CASCADE"), primary_key=True
+    )
+    embedding = mapped_column(Vector(EMBEDDING_SIZE), nullable=False)
+    # Tells whether the poem has changed since it was indexed.
+    content_hash: Mapped[str] = mapped_column(String(64))

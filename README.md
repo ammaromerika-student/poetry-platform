@@ -58,10 +58,18 @@ The example settings work as they are for local development.
 
 ## Run the app
 
-**1. Database and n8n**, from the project folder:
+**1. Database, Ollama and n8n**, from the project folder:
 
 ```
 docker compose up -d --wait
+```
+
+The first time, also download the two models that asking about poems uses,
+about 2.3 GB:
+
+```
+docker compose exec ollama ollama pull nomic-embed-text
+docker compose exec ollama ollama pull llama3.2:3b
 ```
 
 **2. Backend**, in a second terminal. It creates or updates the tables, adds
@@ -72,6 +80,7 @@ sample data, then starts the API:
 cd backend
 .venv\Scripts\python.exe -m alembic upgrade head
 .venv\Scripts\python.exe -m app.seed
+.venv\Scripts\python.exe -m app.indexing
 .venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
@@ -80,6 +89,7 @@ cd backend
 cd backend
 .venv/bin/python -m alembic upgrade head
 .venv/bin/python -m app.seed
+.venv/bin/python -m app.indexing
 .venv/bin/python -m uvicorn app.main:app --reload
 ```
 
@@ -102,6 +112,9 @@ npm run dev
 | API documentation | http://127.0.0.1:8000/docs |
 | Health check | http://127.0.0.1:8000/api/health |
 | n8n (automation) | http://localhost:5678 |
+
+`app.indexing` adds poems that are missing from the search index, such as the
+sample data or poems saved while Ollama was stopped.
 
 The health check should answer `{"status":"ok","database":"ok"}`.
 
@@ -213,6 +226,7 @@ npm run build
 | `backend/.env` | `TEST_DATABASE_URL` | Database for the tests; its name must end in `_test` |
 | `backend/.env` | `JWT_SECRET` | Required. Signs log in tokens; at least 32 characters |
 | `backend/.env` | `JWT_EXPIRE_MINUTES` | How long a log in lasts; 60 if not set |
+| `backend/.env` | `OLLAMA_URL` | Address of Ollama; the default suits Docker Compose |
 | `backend/.env` | `CORS_ORIGINS` | Frontend addresses allowed to call the API, separated by commas |
 | `frontend/.env` | `VITE_API_URL` | Address of the backend |
 
@@ -232,6 +246,6 @@ one.
   `backend/.env.example`.
 - **`jwt_secret` "Field required":** add `JWT_SECRET` from
   `backend/.env.example` to your `backend/.env`.
-- **A port is already in use:** the app needs 5173, 8000, 5433 and 5678. Stop whatever
+- **A port is already in use:** the app needs 5173, 8000, 5433, 5678 and 11434. Stop whatever
   is using the port. The database uses 5433 so that it does not clash with a
   PostgreSQL already installed on 5432.

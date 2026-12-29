@@ -72,7 +72,8 @@ installation.
 ## Automation
 
 - **n8n (required)**, run locally through Docker Compose
-- It is triggered by a webhook or a schedule.
+- The workflow is a daily poem digest, triggered by a schedule at 08:00. It
+  writes the poems of the last 24 hours to a Markdown file.
 - The workflow runs against the app through its HTTP API, never by connecting to
   the database directly.
 - The workflow's JSON export is committed in `automation/`. Tokens and passwords
@@ -131,7 +132,6 @@ phase that changes them.
 
 Settle these at the start of the phase that needs them:
 
-- **Automation:** what the n8n workflow does, and what triggers it
 - **MCP:** server library, and how assistants authenticate for write actions
 - **RAG:** vector storage, embedding model and answering model
 - **Deployment:** hosting target, and where Terraform state is stored

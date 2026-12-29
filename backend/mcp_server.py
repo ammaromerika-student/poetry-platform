@@ -43,7 +43,8 @@ def api_client() -> httpx.Client:
 def call_api(method: str, path: str, **options) -> dict:
     """The API's JSON answer, or a ToolError saying what went wrong."""
     try:
-        response = api_client().request(method, path, **options)
+        with api_client() as client:
+            response = client.request(method, path, **options)
     except httpx.HTTPError:
         raise ToolError(
             f"Could not reach the API at {settings.poetry_api_url}. Is the backend running?"

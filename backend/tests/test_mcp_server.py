@@ -1,11 +1,14 @@
 """The MCP tools, called by an MCP client, against the real API and the test database."""
 
 import anyio
+import httpx
 import pytest
+from fastapi.testclient import TestClient
 from mcp.client import Client
 from sqlalchemy import func, select
 
 import mcp_server
+from app.main import app
 from app.models import Poem
 from app.security import hash_password
 from tests.factories import make_user
@@ -22,7 +25,8 @@ def signed_out(monkeypatch):
 
 @pytest.fixture
 def tools(api, monkeypatch):
-    monkeypatch.setattr(mcp_server, "api_client", lambda: api)
+    """Sends the server's requests to the test API, with a new client for each."""
+    monkeypatch.setattr(mcp_server, "api_client", lambda: TestClient(app))
 
 
 @pytest.fixture
@@ -153,6 +157,19 @@ def test_publishing_rejected_input_says_which_field(tools, db, amal, monkeypatch
 
     assert "422: title:" in message
     assert poem_count(db) == 0
+
+
+def test_each_request_closes_its_client(monkeypatch):
+    # A real client with a made-up answer: TestClient does not record closing.
+    answer_empty = httpx.MockTransport(
+        lambda request: httpx.Response(200, json={"items": [], "total": 0})
+    )
+    client = httpx.Client(transport=answer_empty, base_url="http://api.test")
+    monkeypatch.setattr(mcp_server, "api_client", lambda: client)
+
+    answer("search_poems")
+
+    assert client.is_closed
 
 
 def test_an_unreachable_api_is_reported(monkeypatch):

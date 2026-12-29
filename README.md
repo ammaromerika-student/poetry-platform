@@ -159,13 +159,14 @@ your network too.
 
 ## MCP server
 
-`backend/mcp_server.py` lets an AI assistant search, read and publish poems. It
+`backend/mcp_server.py` lets an AI assistant search, read, ask about and publish poems. It
 uses the app's API, so the backend must be running.
 
 | Tool | What it does |
 | --- | --- |
 | `search_poems` | Finds poems by text or author, newest first |
 | `read_poem` | Reads one whole poem |
+| `ask_poems` | Answers a question from the poems, with sources |
 | `create_poem` | Publishes a poem as your account |
 
 **1.** To allow publishing, put the account's email and password in

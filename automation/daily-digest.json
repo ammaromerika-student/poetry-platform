@@ -1,0 +1,159 @@
+{
+  "id": "dailyPoemDigest1",
+  "name": "Daily poem digest",
+  "nodes": [
+    {
+      "id": "schedule",
+      "name": "Every day at 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "manual",
+      "name": "Run by hand",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "fetch",
+      "name": "Get newest poems",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        260,
+        100
+      ],
+      "parameters": {
+        "url": "http://host.docker.internal:8000/api/poems?limit=100",
+        "options": {}
+      }
+    },
+    {
+      "id": "format",
+      "name": "Write the digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        100
+      ],
+      "parameters": {
+        "jsCode": "// Keeps the poems of the last 24 hours and writes them up as Markdown.\nconst { items, total } = $input.first().json;\nconst cutoff = Date.now() - 24 * 60 * 60 * 1000;\nconst poems = items.filter((poem) => Date.parse(poem.created_at) >= cutoff);\nconst date = $now.toFormat('yyyy-MM-dd');\n\n// Titles stay on one line and show as written.\nconst plain = (text) => text.replace(/\\s+/g, ' ').replace(/[\\\\`*_\\[\\]<>#]/g, '\\\\$&');\n\n// A code block keeps line breaks and indentation. Its fence must be longer\n// than any run of backticks in the poem.\nconst block = (body) => {\n  const runs = body.match(/`+/g) || [];\n  const fence = '`'.repeat(Math.max(3, ...runs.map((run) => run.length + 1)));\n  return `${fence}text\\n${body}\\n${fence}`;\n};\n\nconst lines = [`# Poem digest, ${date}`, ''];\nif (poems.length === 0) {\n  lines.push('No new poems in the last 24 hours.');\n} else {\n  lines.push(`New poems in the last 24 hours: ${poems.length}`);\n}\nif (poems.length === items.length && total > items.length) {\n  lines.push('', `Only the newest ${items.length} poems are shown.`);\n}\nfor (const poem of poems) {\n  lines.push(\n    '',\n    `## ${plain(poem.title)}`,\n    '',\n    `By ${plain(poem.author.username)}. Likes: ${poem.like_count}. Dislikes: ${poem.dislike_count}.`,\n    `[Read in the app](http://localhost:5173/poems/${poem.id})`,\n    '',\n    block(poem.body),\n  );\n}\n\nreturn [{ json: { fileName: `digest-${date}.md`, digest: lines.join('\\n') + '\\n' } }];\n"
+      }
+    },
+    {
+      "id": "file",
+      "name": "Make a Markdown file",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        780,
+        100
+      ],
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "digest",
+        "options": {
+          "fileName": "={{ $json.fileName }}"
+        }
+      }
+    },
+    {
+      "id": "save",
+      "name": "Save the file",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        1040,
+        100
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/home/node/.n8n-files/output/{{ $binary.data.fileName }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Every day at 08:00": {
+      "main": [
+        [
+          {
+            "node": "Get newest poems",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run by hand": {
+      "main": [
+        [
+          {
+            "node": "Get newest poems",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get newest poems": {
+      "main": [
+        [
+          {
+            "node": "Write the digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the digest": {
+      "main": [
+        [
+          {
+            "node": "Make a Markdown file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make a Markdown file": {
+      "main": [
+        [
+          {
+            "node": "Save the file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

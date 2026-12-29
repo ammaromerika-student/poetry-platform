@@ -20,6 +20,9 @@ class Settings(BaseSettings):
     )
 
     poetry_api_url: str = "http://127.0.0.1:8000"
+    # Only needed to publish.
+    poetry_email: str = ""
+    poetry_password: str = ""
 
 
 settings = Settings()
@@ -99,6 +102,28 @@ def search_poems(
 def read_poem(poem_id: Annotated[int, Field(ge=1)]) -> dict:
     """Read one whole poem, by the id that search_poems returns."""
     return full(call_api("GET", f"/api/poems/{poem_id}"))
+
+
+def log_in() -> dict:
+    """The headers that make a request as the configured member."""
+    if not settings.poetry_email or not settings.poetry_password:
+        raise ToolError(
+            "Publishing needs a sign-in. Set POETRY_EMAIL and POETRY_PASSWORD in backend/.env."
+        )
+    credentials = {"email": settings.poetry_email, "password": settings.poetry_password}
+    token = call_api("POST", "/api/auth/login", json=credentials)["access_token"]
+    return {"Authorization": f"Bearer {token}"}
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False))
+def create_poem(title: str, body: str) -> dict:
+    """Publish a poem as the signed-in member. Everyone can see it at once.
+
+    Line breaks and indentation in `body` are kept. The title may have 200
+    characters and the body 1000.
+    """
+    headers = log_in()
+    return full(call_api("POST", "/api/poems", json={"title": title, "body": body}, headers=headers))
 
 
 if __name__ == "__main__":

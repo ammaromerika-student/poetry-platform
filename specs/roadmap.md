@@ -132,7 +132,7 @@ Every page handles loading, empty and error states, and is checked at phone widt
 - [x] 8.3 Ask endpoint: answers with sources, and says so when nothing relevant exists
 - [x] 8.4 Ask page, with links to the source poems
 - [x] 8.5 Ask tool in the MCP server
-- [ ] 8.6 Tests for indexing, retrieval and sources, without calling a paid service
+- [x] 8.6 Tests for indexing, retrieval and sources, without calling a paid service
 
 **Done when** the ask feature answers with sources, and tests pass.
 

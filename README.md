@@ -7,6 +7,7 @@ A place to publish, discover and collect poems.
 - **Database:** PostgreSQL, in Docker
 - **Automation:** n8n, in Docker
 - **AI assistants:** an MCP server
+- **Asking about poems:** local models in Ollama, with a pgvector index
 
 The project is built in phases. See [the roadmap](specs/roadmap.md) for progress,
 and [the mission](specs/mission.md) and [tech stack](specs/tech-stack.md) for the
@@ -125,6 +126,23 @@ After pulling new changes, install the backend requirements and frontend
 packages again (see first-time setup)
 and run `alembic upgrade head` as above. Also copy any new settings from
 `backend/.env.example` into your `backend/.env`.
+
+## Asking about poems
+
+The **Ask** page, at http://localhost:5173/ask, answers questions about the poems
+and links to the ones it used. Anyone can ask, in English. Two models run in
+Ollama on your computer, so there is no API key and nothing to pay.
+
+It needs the database, Ollama, the two models and the search index, all set up
+under [Run the app](#run-the-app).
+
+- A poem is indexed when it is saved. If Ollama was stopped then, run
+  `python -m app.indexing` from `backend/` with the virtual environment's Python.
+- Without a graphics card an answer can take a minute or more, and only one is
+  written at a time.
+- A question that no poem matches closely gets "No poem here seems to be about
+  that". Try naming the subject more exactly.
+- The answering model is small and can get details wrong. Check the linked poems.
 
 ## Daily poem digest
 

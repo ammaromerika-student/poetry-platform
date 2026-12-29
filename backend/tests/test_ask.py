@@ -5,6 +5,9 @@ from app import asking, indexing
 from app.models import EMBEDDING_SIZE, Poem, PoemEmbedding
 from tests.factories import make_user
 
+# Kept before the stand-in replaces it, for the tests of the call itself.
+REAL_GENERATE = asking.generate
+
 # Made-up embeddings: the question points along NEAR, so FAR poems are unrelated.
 NEAR = [1.0, 0.0] + [0.0] * (EMBEDDING_SIZE - 2)
 CLOSE = [1.0, 0.5] + [0.0] * (EMBEDDING_SIZE - 2)
@@ -117,3 +120,42 @@ def test_a_second_question_at_the_same_time_is_turned_away(api, add):
     assert response.status_code == 503
     assert "Try again" in response.json()["detail"]
     assert ask(api).status_code == 200
+
+
+def answer_from_ollama(monkeypatch, response):
+    sent = {}
+
+    def post(url, json, **options):
+        sent.update(url=url, **json)
+        response.request = httpx.Request("POST", url)
+        return response
+
+    monkeypatch.setattr(httpx, "post", post)
+    return sent
+
+
+def test_ollama_is_asked_for_one_complete_answer(monkeypatch):
+    sent = answer_from_ollama(
+        monkeypatch, httpx.Response(200, json={"message": {"content": " Kettle. "}})
+    )
+    messages = [{"role": "user", "content": "Which?"}]
+
+    assert REAL_GENERATE(messages) == "Kettle."
+    assert sent["url"].endswith("/api/chat")
+    assert (sent["model"], sent["messages"], sent["stream"]) == (asking.ANSWER_MODEL, messages, False)
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        httpx.Response(404),
+        httpx.Response(200, json={}),
+        httpx.Response(200, json={"message": {"content": "  "}}),
+        httpx.Response(200, json={"message": {"content": None}}),
+    ],
+)
+def test_an_unusable_answer_is_reported(monkeypatch, response):
+    answer_from_ollama(monkeypatch, response)
+
+    with pytest.raises(indexing.ModelUnavailable):
+        REAL_GENERATE([])

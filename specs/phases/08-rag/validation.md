@@ -5,8 +5,8 @@ The pull request is ready when every item is checked.
 ## Index
 
 - [x] The command indexes the existing poems
-- [ ] Created, edited and deleted poems are reflected in answers
-- [ ] Publishing works with Ollama stopped
+- [x] Created, edited and deleted poems are reflected in answers
+- [x] Publishing works with Ollama stopped
 
 ## Asking
 
@@ -18,7 +18,7 @@ The pull request is ready when every item is checked.
 
 ## Tests and setup
 
-- [ ] `pytest` passes without Ollama running
+- [x] `pytest` passes without Ollama running
 - [x] `npm run lint` and `npm run build` pass
-- [ ] The README explains how to get the models and build the index
+- [x] The README explains how to get the models and build the index
 - [ ] Phase 8 is ticked off in the roadmap

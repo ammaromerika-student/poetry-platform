@@ -97,3 +97,18 @@ def test_an_unusable_answer_from_ollama_is_reported(real_embed, monkeypatch, res
 
     with pytest.raises(indexing.ModelUnavailable):
         real_embed("text")
+
+
+def test_ollama_is_sent_the_search_model_and_the_text(real_embed, monkeypatch):
+    sent = {}
+
+    def post(url, json, **options):
+        sent.update(url=url, **json)
+        embedding = [0.5] * indexing.EMBEDDING_SIZE
+        return httpx.Response(200, json={"embeddings": [embedding]}, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(httpx, "post", post)
+
+    assert real_embed("text") == [0.5] * indexing.EMBEDDING_SIZE
+    assert sent["url"].endswith("/api/embed")
+    assert (sent["model"], sent["input"]) == (indexing.EMBEDDING_MODEL, "text")

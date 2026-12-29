@@ -15,6 +15,7 @@ about the poems, and AI assistants can use the platform as an MCP tool.
 | Capability | Visitor | Member |
 | --- | --- | --- |
 | Read poems, collections and profiles | Yes | Yes |
+| Ask questions about poems (phase 8) | Yes | Yes |
 | Create poems; edit and delete their own | No | Yes |
 | Like or dislike a poem | No | Yes |
 | Follow and unfollow other users | No | Yes |

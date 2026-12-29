@@ -147,3 +147,25 @@ class CollectionResponse(BaseModel):
     owner: PublicUser
     created_at: datetime
     poem_count: int
+
+
+class AskRequest(BaseModel):
+    question: Annotated[
+        str,
+        StringConstraints(
+            strip_whitespace=True, min_length=1, max_length=300, pattern=r"^[^\x00]*$"
+        ),
+    ]
+
+
+class Source(BaseModel):
+    """A poem an answer was written from."""
+
+    id: int
+    title: str
+    author: PublicUser
+
+
+class AskResponse(BaseModel):
+    answer: str
+    sources: list[Source]

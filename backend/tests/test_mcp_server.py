@@ -8,8 +8,9 @@ from mcp.client import Client
 from sqlalchemy import func, select
 
 import mcp_server
+from app import asking, indexing
 from app.main import app
-from app.models import Poem
+from app.models import EMBEDDING_SIZE, Poem
 from app.security import hash_password
 from tests.factories import make_user
 
@@ -74,14 +75,19 @@ def add_poem(db, author, title, body="A line."):
     return poem
 
 
-def test_the_server_offers_three_tools_and_marks_the_write():
+def test_the_server_offers_its_tools_and_marks_the_write():
     async def run():
         async with Client(mcp_server.server) as client:
             return (await client.list_tools()).tools
 
     tools = {tool.name: tool.annotations.read_only_hint for tool in anyio.run(run)}
 
-    assert tools == {"search_poems": True, "read_poem": True, "create_poem": False}
+    assert tools == {
+        "search_poems": True,
+        "read_poem": True,
+        "ask_poems": True,
+        "create_poem": False,
+    }
 
 
 def test_search_finds_poems_and_cuts_long_text(tools, db, amal):
@@ -124,6 +130,29 @@ def test_read_returns_the_whole_poem(tools, db, amal):
 
 def test_read_says_when_a_poem_is_missing(tools):
     assert "404: Poem not found." in error("read_poem", poem_id=999999)
+
+
+def test_ask_returns_the_answer_and_its_sources(tools, db, amal, monkeypatch):
+    monkeypatch.setattr(asking, "embed", lambda text: [1.0] * EMBEDDING_SIZE)
+    monkeypatch.setattr(asking, "generate", lambda messages: "Kettle is about steam.")
+    poem = add_poem(db, amal, "Kettle", "Steam.")
+    indexing.index_poem(db, poem)
+
+    result = answer("ask_poems", question="What is about steam?")
+
+    assert result == {
+        "answer": "Kettle is about steam.",
+        "sources": [{"id": poem.id, "title": "Kettle", "author": "amal"}],
+    }
+
+
+def test_ask_says_when_asking_is_unavailable(tools, monkeypatch):
+    def fail(text):
+        raise indexing.ModelUnavailable("connection refused")
+
+    monkeypatch.setattr(asking, "embed", fail)
+
+    assert "503" in error("ask_poems", question="Anything?")
 
 
 def test_a_signed_in_member_can_publish(tools, db, amal, monkeypatch):

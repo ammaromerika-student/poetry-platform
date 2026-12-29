@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes } from 'react-router'
 import Header from './components/Header'
 import ProtectedRoute from './components/ProtectedRoute'
 import AccountPage from './pages/AccountPage'
+import AskPage from './pages/AskPage'
 import CollectionPage from './pages/CollectionPage'
 import CollectionsPage from './pages/CollectionsPage'
 import EditCollectionPage from './pages/EditCollectionPage'
@@ -35,6 +36,7 @@ export default function App() {
         <Route path="/poems/:id" element={<PoemPage />} />
         <Route path="/users/:username" element={<ProfilePage />} />
         <Route path="/collections" element={<CollectionsPage />} />
+        <Route path="/ask" element={<AskPage />} />
         <Route path="/collections/:id" element={<CollectionPage />} />
         <Route element={<ProtectedRoute />}>
           <Route path="/account" element={<AccountPage />} />

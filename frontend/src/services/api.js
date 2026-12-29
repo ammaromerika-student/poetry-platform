@@ -99,6 +99,10 @@ export const unfollowUser = (username, token) =>
 export const getFeed = ({ limit, offset }, token) =>
   request(withQuery('/feed', { limit, offset }), { token })
 
+// Asking about the poems. Public, and slow: a model writes the answer.
+
+export const askPoems = (question) => request('/ask', { method: 'POST', body: { question } })
+
 // Collections
 
 export const getCollections = ({ limit, offset, owner }) =>

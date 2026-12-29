@@ -11,13 +11,37 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
+from app import indexing
 from app.config import settings
 from app.database import get_db
 from app.main import app
+from app.models import EMBEDDING_SIZE
 from tests.database import create_if_missing, migrate
 
 # Matches docker-compose.yml, for when TEST_DATABASE_URL is not set.
 DEFAULT_TEST_DATABASE_URL = "postgresql+psycopg://poetry:poetry@127.0.0.1:5433/poetry_test"
+
+
+@pytest.fixture
+def real_embed():
+    """The function that calls Ollama, for tests of that call itself."""
+    return REAL_EMBED
+
+
+REAL_EMBED = indexing.embed
+
+
+@pytest.fixture(autouse=True)
+def embedded(monkeypatch):
+    """Stands in for the search model in every test. Returns the texts it was given."""
+    texts = []
+
+    def embed(text, timeout=10):
+        texts.append(text)
+        return [1.0] * EMBEDDING_SIZE
+
+    monkeypatch.setattr(indexing, "embed", embed)
+    return texts
 
 
 @pytest.fixture(scope="session")

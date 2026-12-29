@@ -7,6 +7,7 @@ A place to publish, discover and collect poems.
 - **Database:** PostgreSQL, in Docker
 - **Automation:** n8n, in Docker
 - **AI assistants:** an MCP server
+- **Asking about poems:** local models in Ollama, with a pgvector index
 
 The project is built in phases. See [the roadmap](specs/roadmap.md) for progress,
 and [the mission](specs/mission.md) and [tech stack](specs/tech-stack.md) for the
@@ -58,10 +59,18 @@ The example settings work as they are for local development.
 
 ## Run the app
 
-**1. Database and n8n**, from the project folder:
+**1. Database, Ollama and n8n**, from the project folder:
 
 ```
 docker compose up -d --wait
+```
+
+The first time, also download the two models that asking about poems uses,
+about 2.3 GB:
+
+```
+docker compose exec ollama ollama pull nomic-embed-text
+docker compose exec ollama ollama pull llama3.2:3b
 ```
 
 **2. Backend**, in a second terminal. It creates or updates the tables, adds
@@ -72,6 +81,7 @@ sample data, then starts the API:
 cd backend
 .venv\Scripts\python.exe -m alembic upgrade head
 .venv\Scripts\python.exe -m app.seed
+.venv\Scripts\python.exe -m app.indexing
 .venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
@@ -80,6 +90,7 @@ cd backend
 cd backend
 .venv/bin/python -m alembic upgrade head
 .venv/bin/python -m app.seed
+.venv/bin/python -m app.indexing
 .venv/bin/python -m uvicorn app.main:app --reload
 ```
 
@@ -103,6 +114,9 @@ npm run dev
 | Health check | http://127.0.0.1:8000/api/health |
 | n8n (automation) | http://localhost:5678 |
 
+`app.indexing` adds poems that are missing from the search index, such as the
+sample data or poems saved while Ollama was stopped.
+
 The health check should answer `{"status":"ok","database":"ok"}`.
 
 **To stop:** press Ctrl+C in the backend and frontend terminals, then run
@@ -112,6 +126,23 @@ After pulling new changes, install the backend requirements and frontend
 packages again (see first-time setup)
 and run `alembic upgrade head` as above. Also copy any new settings from
 `backend/.env.example` into your `backend/.env`.
+
+## Asking about poems
+
+The **Ask** page, at http://localhost:5173/ask, answers questions about the poems
+and links to the ones it used. Anyone can ask, in English. Two models run in
+Ollama on your computer, so there is no API key and nothing to pay.
+
+It needs the database, Ollama, the two models and the search index, all set up
+under [Run the app](#run-the-app).
+
+- A poem is indexed when it is saved. If Ollama was stopped then, run
+  `python -m app.indexing` from `backend/` with the virtual environment's Python.
+- Without a graphics card an answer can take a minute or more, and only one is
+  written at a time.
+- A question that no poem matches closely gets "No poem here seems to be about
+  that". Try naming the subject more exactly.
+- The answering model is small and can get details wrong. Check the linked poems.
 
 ## Daily poem digest
 
@@ -146,13 +177,14 @@ your network too.
 
 ## MCP server
 
-`backend/mcp_server.py` lets an AI assistant search, read and publish poems. It
+`backend/mcp_server.py` lets an AI assistant search, read, ask about and publish poems. It
 uses the app's API, so the backend must be running.
 
 | Tool | What it does |
 | --- | --- |
 | `search_poems` | Finds poems by text or author, newest first |
 | `read_poem` | Reads one whole poem |
+| `ask_poems` | Answers a question from the poems, with sources |
 | `create_poem` | Publishes a poem as your account |
 
 **1.** To allow publishing, put the account's email and password in
@@ -213,6 +245,7 @@ npm run build
 | `backend/.env` | `TEST_DATABASE_URL` | Database for the tests; its name must end in `_test` |
 | `backend/.env` | `JWT_SECRET` | Required. Signs log in tokens; at least 32 characters |
 | `backend/.env` | `JWT_EXPIRE_MINUTES` | How long a log in lasts; 60 if not set |
+| `backend/.env` | `OLLAMA_URL` | Address of Ollama; the default suits Docker Compose |
 | `backend/.env` | `CORS_ORIGINS` | Frontend addresses allowed to call the API, separated by commas |
 | `frontend/.env` | `VITE_API_URL` | Address of the backend |
 
@@ -232,6 +265,6 @@ one.
   `backend/.env.example`.
 - **`jwt_secret` "Field required":** add `JWT_SECRET` from
   `backend/.env.example` to your `backend/.env`.
-- **A port is already in use:** the app needs 5173, 8000, 5433 and 5678. Stop whatever
+- **A port is already in use:** the app needs 5173, 8000, 5433, 5678 and 11434. Stop whatever
   is using the port. The database uses 5433 so that it does not clash with a
   PostgreSQL already installed on 5432.

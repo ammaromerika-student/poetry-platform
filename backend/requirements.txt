@@ -7,6 +7,9 @@ pydantic-settings==2.16.4
 pwdlib[argon2]==0.4.2
 pyjwt==2.15.1
 
+# MCP server
+mcp==2.4.1
+httpx==0.29.0
+
 # Tests
 pytest==9.2.0
-httpx==0.29.0

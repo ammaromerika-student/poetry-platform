@@ -80,6 +80,13 @@ installation.
   belong in n8n credentials, never in workflow nodes, so they stay out of the
   export.
 
+## MCP server
+
+- **Official MCP Python SDK** (`mcp`), in `backend/mcp_server.py`, over stdio
+- **httpx**: its calls to the app's HTTP API. It never connects to the database
+- Publishing signs in with `POETRY_EMAIL` and `POETRY_PASSWORD`, kept in
+  `backend/.env`
+
 ## Testing and CI
 
 - **Unit tests (required)**: written with pytest for the backend logic of every
@@ -122,7 +129,7 @@ README.md
 
 Each app has a committed `.env.example`. Real `.env` files are git-ignored.
 
-- `backend/.env`: `DATABASE_URL`, `TEST_DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRE_MINUTES`, `CORS_ORIGINS`
+- `backend/.env`: `DATABASE_URL`, `TEST_DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRE_MINUTES`, `CORS_ORIGINS`, `POETRY_API_URL`, `POETRY_EMAIL`, `POETRY_PASSWORD`
 - `frontend/.env`: `VITE_API_URL`
 
 `README.md` holds the full instructions to run everything, and is updated in any
@@ -132,6 +139,5 @@ phase that changes them.
 
 Settle these at the start of the phase that needs them:
 
-- **MCP:** server library, and how assistants authenticate for write actions
 - **RAG:** vector storage, embedding model and answering model
 - **Deployment:** hosting target, and where Terraform state is stored

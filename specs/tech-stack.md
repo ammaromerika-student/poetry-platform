@@ -30,12 +30,14 @@ kept to the minimum needed.
 | `404` | Resource does not exist |
 | `409` | Conflict, such as an email already registered |
 | `422` | Request validation failed |
+| `503` | A needed service is busy or unreachable, such as the model for asking |
 
 ### Authentication
 
 - Email and password sign-up, with a unique username shown publicly.
 - Login returns a short-lived JWT, sent as `Authorization: Bearer <token>`.
 - Read endpoints are public. Write endpoints require a token.
+  `POST /api/ask` changes nothing, so it is public too.
 - Passwords are stored only as hashes. Emails never appear in public responses.
 - No refresh tokens, email verification or password reset for now.
 
@@ -68,6 +70,7 @@ installation.
 | `follows` | Who follows whom | Unique pair, no self-follow |
 | `collections` | Named groups of poems | Belongs to one user |
 | `collection_poems` | Poems in a collection | Unique pair |
+| `poem_embeddings` | Search index for asking (phase 8) | One per poem |
 
 ## Automation
 
@@ -86,6 +89,19 @@ installation.
 - **httpx**: its calls to the app's HTTP API. It never connects to the database
 - Publishing signs in with `POETRY_EMAIL` and `POETRY_PASSWORD`, kept in
   `backend/.env`
+
+## RAG
+
+Everything runs locally and free, with no API key. English only.
+
+- **Ollama** (`ollama/ollama:0.40.26`), run through Docker Compose
+- **Search model:** `nomic-embed-text`, 768 numbers per poem, about 0.3 GB
+- **Answering model:** `llama3.2:3b`, about 2 GB, runs without a graphics card
+- **Index:** the `pgvector` extension, using the image
+  `pgvector/pgvector:1.0.0-pg17-trixie` in place of `postgres:17`, and the
+  `pgvector` Python package (0.5.1)
+- The backend calls Ollama with `httpx`. No RAG framework.
+- Tests use stand-ins for both models.
 
 ## Testing and CI
 
@@ -139,5 +155,4 @@ phase that changes them.
 
 Settle these at the start of the phase that needs them:
 
-- **RAG:** vector storage, embedding model and answering model
 - **Deployment:** hosting target, and where Terraform state is stored

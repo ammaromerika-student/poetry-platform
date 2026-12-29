@@ -127,7 +127,7 @@ Every page handles loading, empty and error states, and is checked at phone widt
 
 ## Phase 8: RAG
 
-- [ ] 8.1 Choose the RAG stack and record it in `tech-stack.md`
+- [x] 8.1 Choose the RAG stack and record it in `tech-stack.md`
 - [ ] 8.2 Index existing poems, and keep creates, edits and deletes in sync
 - [ ] 8.3 Ask endpoint: answers with sources, and says so when nothing relevant exists
 - [ ] 8.4 Ask page, with links to the source poems

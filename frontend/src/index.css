@@ -335,6 +335,30 @@ button.reaction[aria-pressed='true'] {
   justify-self: end;
 }
 
+.answer {
+  margin-top: 1.5rem;
+}
+
+.answer h2 {
+  font-size: 1.2rem;
+}
+
+.answer-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sources {
+  padding-left: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.sources a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 @media (min-width: 640px) {
   .page {
     padding-top: 4rem;

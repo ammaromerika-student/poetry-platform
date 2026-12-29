@@ -15,6 +15,7 @@ export default function Header() {
           Home
         </NavLink>
         <NavLink to="/collections">Collections</NavLink>
+        <NavLink to="/ask">Ask</NavLink>
         {user && (
           <>
             <NavLink to="/poems/new">Write</NavLink>

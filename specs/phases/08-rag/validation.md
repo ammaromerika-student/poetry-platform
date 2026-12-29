@@ -19,6 +19,6 @@ The pull request is ready when every item is checked.
 ## Tests and setup
 
 - [ ] `pytest` passes without Ollama running
-- [ ] `npm run lint` and `npm run build` pass
+- [x] `npm run lint` and `npm run build` pass
 - [ ] The README explains how to get the models and build the index
 - [ ] Phase 8 is ticked off in the roadmap
